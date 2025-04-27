@@ -1,0 +1,107 @@
+# --------------------------
+# Visual Studio & VS Code
+# --------------------------
+.vscode/
+*.code-workspace
+*.user
+*.suo
+*.cache
+*.pidb
+*.userprefs
+*.csproj.user
+*.dotCover
+_ReSharper*/
+*.resharper
+*.dbmdl
+*.jfm
+*.log
+*.binlog
+*.obj
+TestResults/
+[Ll]ogs/
+[Dd]ebug/
+[Bb]in/
+Release/
+
+# --------------------------
+# Build Outputs & Artifacts
+# --------------------------
+/dist
+/out
+/build
+*.log
+coverage/
+*.nupkg
+*.snupkg
+*.pdb
+
+# --------------------------
+# .NET Specific Files
+# --------------------------
+bin/
+obj/
+*.db
+*.mdb
+*.opendb
+*.vcxproj.filters
+packages/
+.nuget/
+project.lock.json
+project.fragment.lock.json
+*.publishsettings
+PublishProfiles/
+
+# --------------------------
+# Angular/Node Specific
+# --------------------------
+node_modules/
+npm-debug.log
+yarn-error.log
+yarn.lock
+package-lock.json
+.angular/cache
+.angular/
+
+# --------------------------
+# Environment Variables / Settings
+# --------------------------
+*.env
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+user-secrets.json
+launchSettings.json
+
+# --------------------------
+# SQL Server / Databases
+# --------------------------
+*.mdf
+*.ldf
+*.ndf
+*.bak
+*.trn
+
+# --------------------------
+# OS files
+# --------------------------
+.DS_Store
+Thumbs.db
+
+# --------------------------
+# Docker files
+# --------------------------
+docker-compose.override.yml
+docker-compose.*.yml
+*.dockerignore
+*.dockerfile
+*.containerconfig.json
+
+# --------------------------
+# Miscellaneous
+# --------------------------
+*.swp
+.idea/
+*.iml
+*.orig
+*.tmp
+*.temp
