@@ -1,0 +1,6 @@
+export interface ProductImage {
+    id: number;
+    url: string;
+    isMain: boolean;
+    productId: number;
+}
