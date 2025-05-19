@@ -1,31 +1,70 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-white py-3">
-  <div class="container">
-    <a class="navbar-brand" routerLink="/">eMAG Clone</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    
-    <div class="collapse navbar-collapse" id="navbarContent">
-      <form class="d-flex search-form mx-auto">
-        <div class="input-group">
-          <input type="search" class="form-control" placeholder="Search products..." (keyup.enter)="onSearch()">
-          <button class="btn btn-outline-primary" type="submit">
-            <i class="fas fa-search"></i>
-          </button>
-        </div>
-      </form>
-      
-      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/products" routerLinkActive="active">Products</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#"><i class="fas fa-shopping-cart"></i> Cart</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#"><i class="fas fa-user"></i> Account</a>
-        </li>
-      </ul>
+<!-- <header class="fixed-top bg-white shadow-sm">
+  <div class="container-fluid d-flex align-items-center justify-content-between py-2 px-3">
+    <a class="navbar-brand" href="/">
+      <img src="emagclone-logo.svg" alt="eMAGClone">
+    </a>
+
+    <form class="flex-grow-1 mx-3 position-relative" (submit)="onSearch()">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Search products..."
+        name="search"
+        [(ngModel)]="searchQuery"
+        (input)="onSearchInput()"
+        autocomplete="off"
+        ngModel
+      />
+    </form>
+  </div>
+</header> -->
+
+<nav class="navbar navbar-expand-lg fixed-top bg-white shadow-sm" role="navigation" aria-label="Main navigation">
+  <div class="container-fluid">
+    <!-- Logo -->    
+    <a class="navbar-brand" href="/">
+      <img src="emagclone-logo.svg" alt="eMAGClone">
+    </a>
+
+    <!-- Search Bar -->
+    <form class="flex-grow-1 mx-3 position-relative" (submit)="onSearch()" role="search">
+      <input
+          type="search"
+          class="form-control"
+          placeholder="Search products…"
+          name="search"
+          [(ngModel)]="searchQuery"
+          (input)="onSearchInput()"
+          autocomplete="off"
+          aria-label="Search products"
+      />
+      <ul *ngIf="suggestions.length"
+            class="list-group position-absolute w-100 z-3"
+            role="listbox" aria-label="Search suggestions">
+          <li *ngFor="let s of suggestions; let i = index"
+              class="list-group-item"
+              role="option"
+              [attr.aria-selected]="i === highlightedIndex"
+              (click)="selectSuggestion(s)">
+            {{ s }}
+          </li>
+        </ul>
+    </form>
+
+    <!-- Icons -->
+    <div class="d-flex gap-3">
+      <a routerLink="/user/myaccount" aria-label="My account">
+        <i class="fa-solid fa-user"></i>
+      </a>
+      <a routerLink="/favorites" aria-label="Favorites">
+        <i class="fa-solid fa-heart"></i>
+      </a>
+      <a routerLink="/cart" class="position-relative" aria-label="Shopping cart">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+          {{ cartCount() }}
+        </span>
+      </a>
     </div>
   </div>
 </nav>
