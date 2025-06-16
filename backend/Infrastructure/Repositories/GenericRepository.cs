@@ -6,9 +6,9 @@ namespace Infrastructure.Repositories;
 
 public class GenericRepository<T> : IGenericRepository<T> where T : class
 {
-    protected readonly ApplicationDbContext _context;
+    protected readonly AppDbContext _context;
     
-    public GenericRepository(ApplicationDbContext context)
+    public GenericRepository(AppDbContext context)
     {
         _context = context;
     }
