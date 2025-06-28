@@ -16,10 +16,10 @@ namespace Application.Services
         public async Task<ProductDto?> GetByIdAsync(int id)
         {
             return await _context.Products
-                .Where(x => x.Id == id)
+                .Where(x => x.ProductId == id)
                 .Select(x => new ProductDto
                 {
-                    Id = x.Id,
+                    Id = x.ProductId,
                     Name = x.Name,
                     Description = x.Description,
                     Price = x.Price

@@ -9,7 +9,7 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
     public void Configure(EntityTypeBuilder<User> builder)
     {
         // Primary Key
-        builder.HasKey(u => u.Id);
+        builder.HasKey(u => u.UserId);
         
         // Properties
         builder.Property(u => u.Email)
@@ -44,10 +44,6 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
             .IsRequired()
             .HasDefaultValue(false);
             
-        builder.Property(u => u.TwoFactorEnabled)
-            .IsRequired()
-            .HasDefaultValue(false);
-            
         builder.Property(u => u.CreatedAt)
             .IsRequired()
             .HasDefaultValueSql("GETUTCDATE()");
@@ -67,26 +63,5 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.HasIndex(u => u.PhoneNumber).IsUnique();
         builder.HasIndex(u => u.CreatedAt);
         builder.HasIndex(u => u.IsActive);
-
-        // Relationships
-        builder.HasMany(u => u.Addresses)
-            .WithOne(a => a.User)
-            .HasForeignKey(a => a.UserId)
-            .OnDelete(DeleteBehavior.Cascade);
-
-        builder.HasMany(u => u.Orders)
-            .WithOne(o => o.User)
-            .HasForeignKey(o => o.UserId)
-            .OnDelete(DeleteBehavior.Restrict);
-
-        builder.HasMany(u => u.Reviews)
-            .WithOne(r => r.User)
-            .HasForeignKey(r => r.UserId)
-            .OnDelete(DeleteBehavior.Restrict);
-
-        // Many-to-Many relationship with Products (WishList)
-        builder.HasMany(u => u.WishList)
-            .WithMany()
-            .UsingEntity(j => j.ToTable("UserWishList"));
     }
 }

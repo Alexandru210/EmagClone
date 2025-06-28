@@ -9,7 +9,7 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
     public void Configure(EntityTypeBuilder<Order> builder)
     {
         // Primary Key
-        builder.HasKey(o => o.Id);
+        builder.HasKey(o => o.OrderId);
         
         // Properties
         builder.Property(o => o.OrderNumber)
@@ -72,26 +72,5 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
         builder.HasIndex(o => o.UserId);
         builder.HasIndex(o => o.Status);
         builder.HasIndex(o => o.CreatedAt);
-
-        // Relationships
-        builder.HasOne(o => o.User)
-            .WithMany(u => u.Orders)
-            .HasForeignKey(o => o.UserId)
-            .OnDelete(DeleteBehavior.Restrict);
-
-        builder.HasMany(o => o.Items)
-            .WithOne(oi => oi.Order)
-            .HasForeignKey(oi => oi.OrderId)
-            .OnDelete(DeleteBehavior.Cascade);
-
-        builder.HasOne(o => o.ShippingAddress)
-            .WithMany()
-            .HasForeignKey(o => o.ShippingAddressId)
-            .OnDelete(DeleteBehavior.Restrict);
-
-        builder.HasOne(o => o.BillingAddress)
-            .WithMany()
-            .HasForeignKey(o => o.BillingAddressId)
-            .OnDelete(DeleteBehavior.Restrict);
     }
 }

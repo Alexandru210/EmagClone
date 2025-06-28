@@ -9,7 +9,7 @@ public class CategoryConfiguration : IEntityTypeConfiguration<Category>
     public void Configure(EntityTypeBuilder<Category> builder)
     {
         // Primary Key
-        builder.HasKey(c => c.Id);
+        builder.HasKey(c => c.CategoryId);
         
         // Properties
         builder.Property(c => c.Name)
@@ -20,11 +20,6 @@ public class CategoryConfiguration : IEntityTypeConfiguration<Category>
         builder.Property(c => c.Description)
             .HasMaxLength(500)
             .HasColumnType("nvarchar(500)");
-            
-        builder.Property(c => c.Slug)
-            .IsRequired()
-            .HasMaxLength(100)
-            .HasColumnType("varchar(100)");
             
         builder.Property(c => c.ImageUrl)
             .HasMaxLength(2000)
@@ -41,13 +36,5 @@ public class CategoryConfiguration : IEntityTypeConfiguration<Category>
         builder.Property(c => c.CreatedAt)
             .IsRequired()
             .HasDefaultValueSql("GETUTCDATE()");
-
-        builder.HasIndex(c => c.Slug).IsUnique();
-        
-        // Self-referencing relationship for parent-child categories
-        builder.HasOne(c => c.ParentCategory)
-            .WithMany(c => c.Subcategories)
-            .HasForeignKey(c => c.ParentCategoryId)
-            .OnDelete(DeleteBehavior.Restrict);
     }
 }

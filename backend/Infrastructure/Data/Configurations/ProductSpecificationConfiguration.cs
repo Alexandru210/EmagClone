@@ -41,11 +41,5 @@ public class ProductSpecificationConfiguration : IEntityTypeConfiguration<Produc
         // Indexes
         builder.HasIndex(ps => new { ps.ProductId, ps.Group, ps.DisplayOrder });
         builder.HasIndex(ps => new { ps.Key, ps.Value });
-
-        // Relationship with Product
-        builder.HasOne(ps => ps.Product)
-            .WithMany(p => p.Specifications)
-            .HasForeignKey(ps => ps.ProductId)
-            .OnDelete(DeleteBehavior.Cascade);
     }
 }

@@ -9,7 +9,7 @@ public class ProductReviewConfiguration : IEntityTypeConfiguration<ProductReview
     public void Configure(EntityTypeBuilder<ProductReview> builder)
     {
         // Primary Key
-        builder.HasKey(pr => pr.Id);
+        builder.HasKey(pr => pr.ReviewId);
         
         // Properties
         builder.Property(pr => pr.Title)
@@ -26,18 +26,6 @@ public class ProductReviewConfiguration : IEntityTypeConfiguration<ProductReview
             .IsRequired()
             .HasDefaultValue(0);
             
-        builder.Property(pr => pr.IsVerifiedPurchase)
-            .IsRequired()
-            .HasDefaultValue(false);
-            
-        builder.Property(pr => pr.LikesCount)
-            .IsRequired()
-            .HasDefaultValue(0);
-            
-        builder.Property(pr => pr.IsApproved)
-            .IsRequired()
-            .HasDefaultValue(false);
-            
         builder.Property(pr => pr.CreatedAt)
             .IsRequired()
             .HasDefaultValueSql("GETUTCDATE()");
@@ -46,19 +34,7 @@ public class ProductReviewConfiguration : IEntityTypeConfiguration<ProductReview
             .HasDefaultValueSql("GETUTCDATE()");
 
         // Indexes
-        builder.HasIndex(pr => new { pr.ProductId, pr.IsApproved });
         builder.HasIndex(pr => new { pr.UserId, pr.CreatedAt });
         builder.HasIndex(pr => pr.Rating);
-
-        // Relationships
-        builder.HasOne(pr => pr.Product)
-            .WithMany(p => p.Reviews)
-            .HasForeignKey(pr => pr.ProductId)
-            .OnDelete(DeleteBehavior.Cascade);
-
-        builder.HasOne(pr => pr.User)
-            .WithMany(u => u.Reviews)
-            .HasForeignKey(pr => pr.UserId)
-            .OnDelete(DeleteBehavior.Restrict);
     }
 }

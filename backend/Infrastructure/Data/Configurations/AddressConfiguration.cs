@@ -61,11 +61,5 @@ public class AddressConfiguration : IEntityTypeConfiguration<Address>
         // Indexes
         builder.HasIndex(a => new { a.UserId, a.IsDefault });
         builder.HasIndex(a => a.PostalCode);
-
-        // Relationship with User
-        builder.HasOne(a => a.User)
-            .WithMany(u => u.Addresses)
-            .HasForeignKey(a => a.UserId)
-            .OnDelete(DeleteBehavior.Cascade);
     }
 }

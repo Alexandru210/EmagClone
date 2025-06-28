@@ -22,7 +22,7 @@ public class ProductImageConfiguration : IEntityTypeConfiguration<ProductImage>
             .HasMaxLength(2000)
             .HasColumnType("nvarchar(2000)");
             
-        builder.Property(pi => pi.IsMain)
+        builder.Property(pi => pi.IsMainImage)
             .IsRequired()
             .HasDefaultValue(false);
             
@@ -35,13 +35,7 @@ public class ProductImageConfiguration : IEntityTypeConfiguration<ProductImage>
             .HasDefaultValueSql("GETUTCDATE()");
 
         // Indexes
-        builder.HasIndex(pi => new { pi.ProductId, pi.IsMain });
+        builder.HasIndex(pi => new { pi.ProductId, pi.IsMainImage });
         builder.HasIndex(pi => new { pi.ProductId, pi.DisplayOrder });
-
-        // Relationship with Product
-        builder.HasOne(pi => pi.Product)
-            .WithMany(p => p.Images)
-            .HasForeignKey(pi => pi.ProductId)
-            .OnDelete(DeleteBehavior.Cascade);
     }
 }
