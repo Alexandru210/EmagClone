@@ -15,13 +15,6 @@ namespace API.Controllers
             _productService = productService;
         }
 
-        //[HttpGet]
-        //public async Task<ActionResult<IReadOnlyList<Product>>> GetProducts()
-        //{
-        //    var products = await //_productRepository.ListAllAsync();
-        //    return Ok(products);
-        //}
-
         [HttpGet("{id}")]
         public async Task<ActionResult<ProductDto>> GetProduct(int id)
         {
