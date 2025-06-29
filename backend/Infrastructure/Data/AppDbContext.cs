@@ -16,7 +16,7 @@ public class AppDbContext : DbContext
     public DbSet<ProductSpecification> ProductSpecifications { get; set; }
     public DbSet<ProductReview> ProductReviews { get; set; }
     public DbSet<User> Users { get; set; }
-    public DbSet<Address> Addresses { get; set; }    
+    public DbSet<Address> Addresses { get; set; }
     public DbSet<Order> Orders { get; set; }
     public DbSet<OrderItem> OrderItems { get; set; }
 

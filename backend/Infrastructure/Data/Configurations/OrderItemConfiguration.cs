@@ -10,27 +10,27 @@ public class OrderItemConfiguration : IEntityTypeConfiguration<OrderItem>
     {
         // Primary Key
         builder.HasKey(oi => oi.Id);
-        
+
         // Properties
         builder.Property(oi => oi.Quantity)
             .IsRequired()
             .HasDefaultValue(1);
-            
+
         builder.Property(oi => oi.UnitPrice)
             .HasColumnType("decimal(18,2)")
             .IsRequired()
             .HasDefaultValue(0);
-            
+
         builder.Property(oi => oi.Subtotal)
             .HasColumnType("decimal(18,2)")
             .IsRequired()
             .HasDefaultValue(0);
-            
+
         builder.Property(oi => oi.FinalPrice)
             .HasColumnType("decimal(18,2)")
             .IsRequired()
             .HasDefaultValue(0);
-            
+
         builder.Property(oi => oi.CreatedAt)
             .IsRequired()
             .HasDefaultValueSql("GETUTCDATE()");

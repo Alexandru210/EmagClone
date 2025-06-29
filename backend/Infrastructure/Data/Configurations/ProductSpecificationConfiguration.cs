@@ -10,31 +10,31 @@ public class ProductSpecificationConfiguration : IEntityTypeConfiguration<Produc
     {
         // Primary Key
         builder.HasKey(ps => ps.Id);
-        
+
         // Properties
         builder.Property(ps => ps.Key)
             .IsRequired()
             .HasMaxLength(100)
             .HasColumnType("nvarchar(100)");
-            
+
         builder.Property(ps => ps.Value)
             .IsRequired()
             .HasMaxLength(500)
             .HasColumnType("nvarchar(500)");
-            
+
         builder.Property(ps => ps.Group)
             .IsRequired()
             .HasMaxLength(100)
             .HasColumnType("nvarchar(100)");
-            
+
         builder.Property(ps => ps.DisplayOrder)
             .IsRequired()
             .HasDefaultValue(0);
-            
+
         builder.Property(ps => ps.CreatedAt)
             .IsRequired()
             .HasDefaultValueSql("GETUTCDATE()");
-            
+
         builder.Property(ps => ps.UpdatedAt)
             .HasDefaultValueSql("GETUTCDATE()");
 

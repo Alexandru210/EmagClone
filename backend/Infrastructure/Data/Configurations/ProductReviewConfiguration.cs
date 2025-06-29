@@ -10,26 +10,26 @@ public class ProductReviewConfiguration : IEntityTypeConfiguration<ProductReview
     {
         // Primary Key
         builder.HasKey(pr => pr.ReviewId);
-        
+
         // Properties
         builder.Property(pr => pr.Title)
             .IsRequired()
             .HasMaxLength(200)
             .HasColumnType("nvarchar(200)");
-            
+
         builder.Property(pr => pr.Content)
             .IsRequired()
             .HasMaxLength(2000)
             .HasColumnType("nvarchar(2000)");
-            
+
         builder.Property(pr => pr.Rating)
             .IsRequired()
             .HasDefaultValue(0);
-            
+
         builder.Property(pr => pr.CreatedAt)
             .IsRequired()
             .HasDefaultValueSql("GETUTCDATE()");
-            
+
         builder.Property(pr => pr.UpdatedAt)
             .HasDefaultValueSql("GETUTCDATE()");
 

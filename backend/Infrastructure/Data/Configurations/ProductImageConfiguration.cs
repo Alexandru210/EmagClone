@@ -10,26 +10,26 @@ public class ProductImageConfiguration : IEntityTypeConfiguration<ProductImage>
     {
         // Primary Key
         builder.HasKey(pi => pi.Id);
-        
+
         // Properties
         builder.Property(pi => pi.ImageUrl)
             .IsRequired()
             .HasMaxLength(2000)
             .HasColumnType("nvarchar(2000)");
-            
+
         builder.Property(pi => pi.ThumbnailUrl)
             .IsRequired()
             .HasMaxLength(2000)
             .HasColumnType("nvarchar(2000)");
-            
+
         builder.Property(pi => pi.IsMainImage)
             .IsRequired()
             .HasDefaultValue(false);
-            
+
         builder.Property(pi => pi.DisplayOrder)
             .IsRequired()
             .HasDefaultValue(0);
-            
+
         builder.Property(pi => pi.CreatedAt)
             .IsRequired()
             .HasDefaultValueSql("GETUTCDATE()");

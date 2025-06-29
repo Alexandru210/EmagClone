@@ -16,24 +16,24 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
             .IsRequired()
             .HasMaxLength(200)
             .HasColumnType("nvarchar(200)");
-            
+
         builder.Property(p => p.Description)
             .IsRequired()
             .HasColumnType("nvarchar(max)");
-            
+
         builder.Property(p => p.Price)
             .HasColumnType("decimal(18,2)")
             .IsRequired()
             .HasDefaultValue(0);
-            
+
         builder.Property(p => p.Stock)
             .IsRequired()
             .HasDefaultValue(0);
-            
+
         builder.Property(p => p.CreatedAt)
             .IsRequired()
             .HasDefaultValueSql("GETUTCDATE()");
-            
+
         builder.Property(p => p.UpdatedAt)
             .HasDefaultValueSql("GETUTCDATE()");
 
