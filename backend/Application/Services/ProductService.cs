@@ -27,6 +27,20 @@ namespace Application.Services
                 .FirstOrDefaultAsync();
         }
 
+        public async Task<List<ProductDto>> GetProductsByCategoryAsync(int categoryId)
+        {
+            return await _context.Products
+                .Where(x => x.CategoryId == categoryId)
+                .Select(x => new ProductDto
+                {
+                    Id = x.ProductId,
+                    Name = x.Name,
+                    Description = x.Description,
+                    Price = x.Price
+                })
+                .ToListAsync();
+        }
+
         public async Task<List<ProductDto>> SearchProductsAsync(string searchTerm)
         {
             return await _context.Products

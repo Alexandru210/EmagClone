@@ -1,5 +1,6 @@
 using Application.DTOs;
 using Application.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers
@@ -26,12 +27,14 @@ namespace API.Controllers
             return Ok(product);
         }
 
-        //[HttpGet("category/{categoryId}")]
-        //public async Task<ActionResult<IReadOnlyList<Product>>> GetProductsByCategory(int categoryId)
-        //{
-        //    var products = await //_productRepository.GetProductsByCategoryAsync(categoryId);
-        //    return Ok(products);
-        //}
+        [Authorize]
+        [HttpGet("category/{categoryId}")]
+        public async Task<ActionResult<IReadOnlyList<ProductDto>>> GetProductsByCategory(int categoryId)
+        {
+            var products = await _productService.GetProductsByCategoryAsync(categoryId);
+
+            return Ok(products);
+        }
 
         //[HttpGet("featured")]
         //public async Task<ActionResult<IReadOnlyList<Product>>> GetFeaturedProducts()
