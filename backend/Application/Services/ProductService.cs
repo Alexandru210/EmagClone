@@ -26,5 +26,19 @@ namespace Application.Services
                 })
                 .FirstOrDefaultAsync();
         }
+
+        public async Task<List<ProductDto>> SearchProductsAsync(string searchTerm)
+        {
+            return await _context.Products
+                .Where(x => x.Name.Contains(searchTerm) || x.Description.Contains(searchTerm))
+                .Select(x => new ProductDto
+                {
+                    Id = x.ProductId,
+                    Name = x.Name,
+                    Description = x.Description,
+                    Price = x.Price
+                })
+                .ToListAsync();
+        }
     }
 }
