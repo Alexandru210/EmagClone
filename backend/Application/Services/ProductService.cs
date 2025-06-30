@@ -13,21 +13,31 @@ namespace Application.Services
             _context = context;
         }
 
-        public async Task<ProductDto?> GetByIdAsync(int id)
+        public async Task<ProductDto?> GetProductByIdAsync(int id)
         {
-            return await _context.Products
+            var product = await _context.Products
                 .Where(x => x.ProductId == id)
                 .Select(x => new ProductDto
                 {
                     Id = x.ProductId,
                     Name = x.Name,
                     Description = x.Description,
-                    Price = x.Price
+                    Price = x.Price,
+                    ImageFileNames = new List<string>()
                 })
                 .FirstOrDefaultAsync();
+
+            if (product != null)
+            {
+                product.ImageFileNames = await _context.ProductImages
+                    .Where(img => img.ProductId == id)
+                    .Select(img => img.FileName)
+                    .ToListAsync();
         }
 
-        public async Task<List<ProductDto>> GetProductsByCategoryAsync(int categoryId)
+            return product;
+        }
+
         {
             return await _context.Products
                 .Where(x => x.CategoryId == categoryId)
