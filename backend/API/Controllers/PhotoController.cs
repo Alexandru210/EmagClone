@@ -31,5 +31,27 @@ namespace API.Controllers
                 return StatusCode(500, "An error occurred while uploading the file.");
             }
         }
+
+        [HttpDelete("{fileName}")]
+        public async Task<IActionResult> Delete(string fileName)
+        {
+            try
+            {
+                var result = await _photoService.DeleteAsync(fileName);
+                if (result)
+                {
+                    return Ok();
+                }
+                return NotFound("File not found or could not be deleted.");
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, "An error occurred while deleting the file.");
+            }
+        }
     }
 }

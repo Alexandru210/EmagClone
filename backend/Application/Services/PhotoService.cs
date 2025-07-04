@@ -49,5 +49,33 @@ namespace Application.Services
             // Return the relative path that can be used in URLs
             return Path.Combine("uploads", fileName);
         }
+
+        public async Task<bool> DeleteAsync(string filePath)
+        {
+            if (string.IsNullOrEmpty(filePath))
+            {
+                throw new ArgumentException("File path cannot be null or empty.");
+            }
+
+            // Clean the file path to prevent directory traversal attacks
+            filePath = filePath.Replace("uploads/", "").Replace("uploads\\", "");
+            var fullPath = Path.Combine(_webHostEnvironment.WebRootPath, "uploads", filePath);
+
+            // Verify the file exists and is within the uploads directory
+            if (!File.Exists(fullPath) || !fullPath.StartsWith(Path.Combine(_webHostEnvironment.WebRootPath, "uploads")))
+            {
+                throw new ArgumentException("File not found or invalid path.");
+            }
+
+            try
+            {
+                File.Delete(fullPath);
+                return true;
+            }
+            catch (IOException)
+            {
+                return false;
+            }
+        }
     }
 }
