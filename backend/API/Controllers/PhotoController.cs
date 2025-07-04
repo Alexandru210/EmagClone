@@ -1,0 +1,35 @@
+﻿using Application.Services;
+using Microsoft.AspNetCore.Mvc;
+
+namespace API.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class PhotoController : ControllerBase
+    {
+        private readonly PhotoService _photoService;
+
+        public PhotoController(PhotoService photoService)
+        {
+            _photoService = photoService;
+        }
+
+        [HttpPost("upload")]
+        public async Task<IActionResult> Upload(IFormFile file)
+        {
+            try
+            {
+                var result = await _photoService.SaveAsync(file, HttpContext.RequestAborted);
+                return Ok(new { filePath = result });
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, "An error occurred while uploading the file.");
+            }
+        }
+    }
+}
