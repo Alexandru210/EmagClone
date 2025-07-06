@@ -64,6 +64,7 @@ builder.Services.AddScoped<Application.Services.UserService>();
 builder.Services.AddScoped<Application.Services.ProductService>();
 builder.Services.AddScoped<Application.Services.JwtService>();
 builder.Services.AddScoped<Application.Services.PhotoService>();
+builder.Services.AddScoped<Application.Services.ProductReviewService>();
 
 // Add CORS
 builder.Services.AddCors(options =>
