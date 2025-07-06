@@ -33,8 +33,7 @@ namespace Application.Services
                 PasswordHash = passwordHash,
                 FirstName = userRegisterDto.FirstName,
                 LastName = userRegisterDto.LastName,
-                PhoneNumber = userRegisterDto.PhoneNumber,
-                IsActive = true
+                PhoneNumber = userRegisterDto.PhoneNumber
             };
 
             _context.Users.Add(user);
@@ -54,7 +53,7 @@ namespace Application.Services
             // Always perform hash comparison even if user doesn't exist to prevent timing attacks
             bool isValidLogin = false;
 
-            if (user != null && user.IsActive)
+            if (user != null)
             {
                 isValidLogin = (user.PasswordHash == providedPasswordHash);
             }
@@ -65,7 +64,7 @@ namespace Application.Services
                 var _ = (dummyHash == providedPasswordHash);
             }
 
-            if (!isValidLogin || user == null || !user.IsActive)
+            if (!isValidLogin || user == null)
                 return null;
 
             // Update last login time

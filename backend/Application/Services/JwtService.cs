@@ -28,7 +28,7 @@ namespace Application.Services
                     [
                         new Claim(JwtRegisteredClaimNames.Sub, user.UserId.ToString()),
                         new Claim(JwtRegisteredClaimNames.Email, user.Email),
-                        new Claim("email_confirmed", user.EmailConfirmed.ToString())
+                        new Claim("email_confirmed", user.IsEmailConfirmed.ToString())
                     ]),
                 Expires = DateTime.UtcNow.AddMinutes(Convert.ToDouble(_configuration["JwtSettings:ExpirationInMinutes"])),
                 SigningCredentials = credentials,

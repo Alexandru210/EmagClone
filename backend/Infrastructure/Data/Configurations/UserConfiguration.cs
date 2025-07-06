@@ -36,11 +36,11 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
             .HasMaxLength(20)
             .HasColumnType("varchar(20)");
 
-        builder.Property(u => u.EmailConfirmed)
+        builder.Property(u => u.IsEmailConfirmed)
             .IsRequired()
             .HasDefaultValue(false);
 
-        builder.Property(u => u.PhoneConfirmed)
+        builder.Property(u => u.IsPhoneConfirmed)
             .IsRequired()
             .HasDefaultValue(false);
 
@@ -50,10 +50,6 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
 
         builder.Property(u => u.LastLogin);
 
-        builder.Property(u => u.IsActive)
-            .IsRequired()
-            .HasDefaultValue(true);
-
         builder.Property(u => u.Avatar)
             .HasMaxLength(2000)
             .HasColumnType("nvarchar(2000)");
@@ -62,6 +58,5 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.HasIndex(u => u.Email).IsUnique();
         builder.HasIndex(u => u.PhoneNumber).IsUnique();
         builder.HasIndex(u => u.CreatedAt);
-        builder.HasIndex(u => u.IsActive);
     }
 }
