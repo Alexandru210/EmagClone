@@ -15,11 +15,11 @@ namespace API.Controllers
         }
 
         [HttpPost("upload")]
-        public async Task<IActionResult> Upload(IFormFile file)
+        public async Task<IActionResult> Upload(IFormFile file, int productId)
         {
             try
             {
-                var result = await _photoService.SaveAsync(file, HttpContext.RequestAborted);
+                var result = await _photoService.SaveProductImageAsync(file, productId, HttpContext.RequestAborted);
                 return Ok(new { filePath = result });
             }
             catch (ArgumentException ex)

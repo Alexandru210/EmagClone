@@ -1,4 +1,5 @@
-﻿using Infrastructure.Data;
+﻿using Domain.Entities;
+using Infrastructure.Data;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 
@@ -15,7 +16,7 @@ namespace Application.Services
             _webHostEnvironment = environment;
         }
 
-        public async Task<string> SaveAsync(IFormFile file, CancellationToken cancellationToken)
+        public async Task<string> SaveProductImageAsync(IFormFile file, int productId, CancellationToken cancellationToken)
         {
             if (file == null || file.Length == 0)
             {
@@ -45,6 +46,17 @@ namespace Application.Services
             {
                 await file.CopyToAsync(stream, cancellationToken);
             }
+
+            var productImage = new ProductImage
+            {
+                ProductId = productId,
+                FileName = fileName,
+                CreatedAt = DateTime.UtcNow
+            };
+
+            // Save the product image details to the database
+            _context.ProductImages.Add(productImage);
+            await _context.SaveChangesAsync(cancellationToken);
 
             // Return the relative path that can be used in URLs
             return Path.Combine("uploads", fileName);
