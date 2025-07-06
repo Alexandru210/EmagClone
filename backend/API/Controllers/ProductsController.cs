@@ -1,6 +1,5 @@
 using Application.DTOs;
 using Application.Services;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers
@@ -17,7 +16,7 @@ namespace API.Controllers
         }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<ProductDto>> GetProduct(int id)
+        public async Task<ActionResult<ProductInfoDto>> GetProduct(int id)
         {
             var product = await _productService.GetProductByIdAsync(id);
 
@@ -27,11 +26,10 @@ namespace API.Controllers
             return Ok(product);
         }
 
-        [Authorize]
         [HttpGet("category/{categoryId}")]
-        public async Task<ActionResult<IReadOnlyList<ProductDto>>> GetProductsByCategory(int categoryId)
+        public async Task<ActionResult<PaginatedResult<ProductDto>>> GetProductsByCategory(int categoryId, [FromQuery] int page = 1, [FromQuery] int pageSize = 12)
         {
-            var products = await _productService.GetProductsByCategoryAsync(categoryId);
+            var products = await _productService.GetProductsByCategoryAsync(categoryId, page, pageSize);
 
             return Ok(products);
         }
@@ -52,6 +50,6 @@ namespace API.Controllers
             var products = await _productService.SearchProductsAsync(searchTerm);
             return Ok(products);
         }
-    }
 
+    }
 }

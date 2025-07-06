@@ -13,34 +13,58 @@ namespace Application.Services
             _context = context;
         }
 
-        public async Task<ProductDto?> GetProductByIdAsync(int id)
+        public async Task<ProductInfoDto?> GetProductByIdAsync(int productId)
         {
             var product = await _context.Products
-                .Where(x => x.ProductId == id)
-                .Select(x => new ProductDto
+                .AsNoTracking()
+                .Where(p => p.ProductId == productId)
+                .Select(p => new ProductInfoDto
                 {
-                    Id = x.ProductId,
-                    Name = x.Name,
-                    Description = x.Description,
-                    Price = x.Price,
-                    ImageFileNames = new List<string>()
+                    Id = p.ProductId,
+                    Name = p.Name,
+                    Description = p.Description,
+                    Price = p.Price,
+
+                    ImageFileNames = _context.ProductImages
+                                    .AsNoTracking()
+                                    .Where(img => img.ProductId == p.ProductId)
+                                    .OrderBy(img => img.CreatedAt)
+                                    .Select(img => img.FileName)
+                                    .ToList(),
+
+                    Reviews = _context.ProductReviews
+                                    .AsNoTracking()
+                                    .Where(r => r.ProductId == p.ProductId)
+                                    .Join(
+                                        _context.Users.AsNoTracking(),
+                                        r => r.UserId,
+                                        u => u.UserId,
+                                        (r, u) => new ProductReviewDtoOut
+                                        {
+                                            FirstName = u.FirstName,
+                                            LastName = u.LastName,
+                                            Title = r.Title,
+                                            Content = r.Content,
+                                            Rating = r.Rating
+                                        }
+                                    )
+                                    .ToList()
                 })
                 .FirstOrDefaultAsync();
-
-            if (product != null)
-            {
-                product.ImageFileNames = await _context.ProductImages
-                    .Where(img => img.ProductId == id)
-                    .Select(img => img.FileName)
-                    .ToListAsync();
-        }
 
             return product;
         }
 
+        public async Task<PaginatedResult<ProductDto>> GetProductsByCategoryAsync(int categoryId, int page, int pageSize)
         {
-            return await _context.Products
-                .Where(x => x.CategoryId == categoryId)
+            var query = _context.Products
+                .Where(x => x.CategoryId == categoryId);
+
+            var totalCount = await query.CountAsync();
+
+            var products = await query
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
                 .Select(x => new ProductDto
                 {
                     Id = x.ProductId,
@@ -49,6 +73,14 @@ namespace Application.Services
                     Price = x.Price
                 })
                 .ToListAsync();
+
+            return new PaginatedResult<ProductDto>
+            {
+                Items = products,
+                Page = page,
+                PageSize = pageSize,
+                TotalCount = totalCount
+            };
         }
 
         public async Task<List<ProductDto>> SearchProductsAsync(string searchTerm)
