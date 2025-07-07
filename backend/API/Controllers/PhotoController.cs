@@ -14,7 +14,7 @@ namespace API.Controllers
             _photoService = photoService;
         }
 
-        [HttpPost("upload")]
+        [HttpPost("upload/{productId}")]
         public async Task<IActionResult> Upload(IFormFile file, int productId)
         {
             try

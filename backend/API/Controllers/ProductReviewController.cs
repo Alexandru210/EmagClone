@@ -26,13 +26,13 @@ namespace API.Controllers
             return Ok(productReviews);
         }
 
-        [HttpPost]
-        public async Task<IActionResult> PostReview([FromBody] ProductReviewDtoIn productReviewDto)
+        [HttpPost("{productId}")]
+        public async Task<IActionResult> PostReview(int productId, [FromBody] ProductReviewDtoIn productReviewDto)
         {
             if (productReviewDto == null || productReviewDto.Rating < 1 || productReviewDto.Rating > 5)
                 return BadRequest("Invalid review data.");
 
-            var review = await _productReviewService.SaveProductReview(productReviewDto);
+            var review = await _productReviewService.SaveProductReview(productId, productReviewDto);
             return CreatedAtAction(nameof(PostReview), new { id = review.ReviewId }, review);
         }
     }

@@ -33,11 +33,11 @@ namespace Application.Services
             return productReviews;
         }
 
-        public async Task<ProductReview> SaveProductReview(ProductReviewDtoIn productReviewDto)
+        public async Task<ProductReview> SaveProductReview(int productId, ProductReviewDtoIn productReviewDto)
         {
             var review = new ProductReview
             {
-                ProductId = productReviewDto.ProductId,
+                ProductId = productId,
                 UserId = productReviewDto.UserId,
                 Title = productReviewDto.Title,
                 Content = productReviewDto.Content,

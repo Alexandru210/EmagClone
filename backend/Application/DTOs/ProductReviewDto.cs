@@ -2,11 +2,10 @@
 {
     public class ProductReviewDtoIn
     {
-        public int ProductId { get; set; }
-        public int UserId { get; set; }
-        public string? Title { get; set; }
-        public string? Content { get; set; }
-        public int Rating { get; set; }
+        public int UserId { get; set; } = default!;
+        public string? Title { get; set; } = default!;
+        public string? Content { get; set; } = default!;
+        public int Rating { get; set; } = default!;
     }
 
     public class ProductReviewDtoOut
