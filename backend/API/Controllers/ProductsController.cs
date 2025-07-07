@@ -35,7 +35,7 @@ namespace API.Controllers
         }
 
         [HttpGet("search")]
-        public async Task<ActionResult<IReadOnlyList<ProductDto>>> SearchProducts([FromQuery] string searchTerm, [FromQuery] int page = 1, [FromQuery] int pageSize = 12)
+        public async Task<ActionResult<PaginatedResult<ProductDto>>> SearchProducts([FromQuery] string searchTerm, [FromQuery] int page = 1, [FromQuery] int pageSize = 12)
         {
             if (string.IsNullOrEmpty(searchTerm))
                 return BadRequest("Search term is required");

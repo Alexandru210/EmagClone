@@ -59,19 +59,24 @@ namespace Application.Services
         {
             var query = _context.Products
                 .AsNoTracking()
-                .Where(x => x.CategoryId == categoryId);
+                .Where(p => p.CategoryId == categoryId);
 
             var totalCount = await query.CountAsync();
 
             var products = await query
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
-                .Select(x => new ProductDto
+                .Select(p => new ProductDto
                 {
-                    Id = x.ProductId,
-                    Name = x.Name,
-                    Description = x.Description,
-                    Price = x.Price
+                    Id = p.ProductId,
+                    Name = p.Name,
+                    Description = p.Description,
+                    Price = p.Price,
+                    ImageFileName = _context.ProductImages
+                                    .Where(img => img.ProductId == p.ProductId)
+                                    .OrderBy(img => img.CreatedAt)
+                                    .Select(img => img.FileName)
+                                    .FirstOrDefault()
                 })
                 .ToListAsync();
 
@@ -88,19 +93,24 @@ namespace Application.Services
         {
             var query = _context.Products
                 .AsNoTracking()
-                .Where(x => x.Name.Contains(searchTerm) || x.Description.Contains(searchTerm));
+                .Where(p => p.Name.Contains(searchTerm) || p.Description.Contains(searchTerm));
 
             var totalCount = await query.CountAsync();
 
             var products = await query
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
-                .Select(x => new ProductDto
+                .Select(p => new ProductDto
                 {
-                    Id = x.ProductId,
-                    Name = x.Name,
-                    Description = x.Description,
-                    Price = x.Price
+                    Id = p.ProductId,
+                    Name = p.Name,
+                    Description = p.Description,
+                    Price = p.Price,
+                    ImageFileName = _context.ProductImages
+                                    .Where(img => img.ProductId == p.ProductId)
+                                    .OrderBy(img => img.CreatedAt)
+                                    .Select(img => img.FileName)
+                                    .FirstOrDefault()
                 })
                 .ToListAsync();
 
@@ -117,19 +127,24 @@ namespace Application.Services
         {
             var query = _context.Products
                 .AsNoTracking()
-                .Where(x => x.IsFeatured);
+                .Where(p => p.IsFeatured);
 
             var totalCount = await query.CountAsync();
 
             var products = await query
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
-                .Select(x => new ProductDto
+                .Select(p => new ProductDto
                 {
-                    Id = x.ProductId,
-                    Name = x.Name,
-                    Description = x.Description,
-                    Price = x.Price
+                    Id = p.ProductId,
+                    Name = p.Name,
+                    Description = p.Description,
+                    Price = p.Price,
+                    ImageFileName = _context.ProductImages
+                                    .Where(img => img.ProductId == p.ProductId)
+                                    .OrderBy(img => img.CreatedAt)
+                                    .Select(img => img.FileName)
+                                    .FirstOrDefault()
                 })
                 .ToListAsync();
 
