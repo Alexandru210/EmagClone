@@ -37,7 +37,8 @@ namespace API.Controllers
         {
             try
             {
-                var result = await _photoService.DeleteAsync(fileName);
+                var result = await _photoService.DeleteProductImageAsync(fileName);
+
                 if (result)
                 {
                     return Ok();

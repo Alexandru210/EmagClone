@@ -2,6 +2,7 @@
 using Infrastructure.Data;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
 
 namespace Application.Services
 {
@@ -62,16 +63,15 @@ namespace Application.Services
             return Path.Combine("uploads", fileName);
         }
 
-        public async Task<bool> DeleteAsync(string filePath)
+        public async Task<bool> DeleteProductImageAsync(string fileName)
         {
-            if (string.IsNullOrEmpty(filePath))
+            if (string.IsNullOrEmpty(fileName))
             {
-                throw new ArgumentException("File path cannot be null or empty.");
+                throw new ArgumentException("File name cannot be null or empty.");
             }
 
-            // Clean the file path to prevent directory traversal attacks
-            filePath = filePath.Replace("uploads/", "").Replace("uploads\\", "");
-            var fullPath = Path.Combine(_webHostEnvironment.WebRootPath, "uploads", filePath);
+            // Create the full path of the file
+            var fullPath = Path.Combine(_webHostEnvironment.WebRootPath, "uploads", fileName);
 
             // Verify the file exists and is within the uploads directory
             if (!File.Exists(fullPath) || !fullPath.StartsWith(Path.Combine(_webHostEnvironment.WebRootPath, "uploads")))
@@ -81,7 +81,19 @@ namespace Application.Services
 
             try
             {
+                // Delete the file from disk
                 File.Delete(fullPath);
+
+                // Remove the record from the database
+                var productImage = await _context.ProductImages
+                    .FirstOrDefaultAsync(pi => pi.FileName == fileName);
+
+                if (productImage != null)
+                {
+                    _context.ProductImages.Remove(productImage);
+                    await _context.SaveChangesAsync();
+                }
+
                 return true;
             }
             catch (IOException)
