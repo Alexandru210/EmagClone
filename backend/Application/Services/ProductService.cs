@@ -83,10 +83,16 @@ namespace Application.Services
             };
         }
 
-        public async Task<List<ProductDto>> SearchProductsAsync(string searchTerm)
+        public async Task<PaginatedResult<ProductDto>> SearchProductsAsync(string searchTerm, int page, int pageSize)
         {
-            return await _context.Products
-                .Where(x => x.Name.Contains(searchTerm) || x.Description.Contains(searchTerm))
+            var query = _context.Products
+                .Where(x => x.Name.Contains(searchTerm) || x.Description.Contains(searchTerm));
+
+            var totalCount = await query.CountAsync();
+
+            var products = await query
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
                 .Select(x => new ProductDto
                 {
                     Id = x.ProductId,
@@ -95,6 +101,42 @@ namespace Application.Services
                     Price = x.Price
                 })
                 .ToListAsync();
+
+            return new PaginatedResult<ProductDto>
+            {
+                Items = products,
+                Page = page,
+                PageSize = pageSize,
+                TotalCount = totalCount
+            };
+        }
+
+        public async Task<PaginatedResult<ProductDto>> GetFeaturedProductsAsync(int page, int pageSize)
+        {
+            var query = _context.Products
+                .Where(x => x.IsFeatured);
+
+            var totalCount = await query.CountAsync();
+
+            var products = await query
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .Select(x => new ProductDto
+                {
+                    Id = x.ProductId,
+                    Name = x.Name,
+                    Description = x.Description,
+                    Price = x.Price
+                })
+                .ToListAsync();
+
+            return new PaginatedResult<ProductDto>
+            {
+                Items = products,
+                Page = page,
+                PageSize = pageSize,
+                TotalCount = totalCount
+            };
         }
     }
 }

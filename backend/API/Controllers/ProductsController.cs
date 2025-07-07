@@ -34,22 +34,23 @@ namespace API.Controllers
             return Ok(products);
         }
 
-        //[HttpGet("featured")]
-        //public async Task<ActionResult<IReadOnlyList<Product>>> GetFeaturedProducts()
-        //{
-        //    var products = await //_productRepository.GetFeaturedProductsAsync();
-        //    return Ok(products);
-        //}
-
         [HttpGet("search")]
-        public async Task<ActionResult<IReadOnlyList<ProductDto>>> SearchProducts([FromQuery] string searchTerm)
+        public async Task<ActionResult<IReadOnlyList<ProductDto>>> SearchProducts([FromQuery] string searchTerm, [FromQuery] int page = 1, [FromQuery] int pageSize = 12)
         {
             if (string.IsNullOrEmpty(searchTerm))
                 return BadRequest("Search term is required");
 
-            var products = await _productService.SearchProductsAsync(searchTerm);
+            var products = await _productService.SearchProductsAsync(searchTerm, page, pageSize);
+
             return Ok(products);
         }
 
+        [HttpGet("featured")]
+        public async Task<ActionResult<PaginatedResult<ProductDto>>> GetFeaturedProducts([FromQuery] int page = 1, [FromQuery] int pageSize = 12)
+        {
+            var products = await _productService.GetFeaturedProductsAsync(page, pageSize);
+
+            return Ok(products);
+        }
     }
 }
