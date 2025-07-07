@@ -58,6 +58,7 @@ namespace Application.Services
         public async Task<PaginatedResult<ProductDto>> GetProductsByCategoryAsync(int categoryId, int page, int pageSize)
         {
             var query = _context.Products
+                .AsNoTracking()
                 .Where(x => x.CategoryId == categoryId);
 
             var totalCount = await query.CountAsync();
@@ -86,6 +87,7 @@ namespace Application.Services
         public async Task<PaginatedResult<ProductDto>> SearchProductsAsync(string searchTerm, int page, int pageSize)
         {
             var query = _context.Products
+                .AsNoTracking()
                 .Where(x => x.Name.Contains(searchTerm) || x.Description.Contains(searchTerm));
 
             var totalCount = await query.CountAsync();
@@ -114,6 +116,7 @@ namespace Application.Services
         public async Task<PaginatedResult<ProductDto>> GetFeaturedProductsAsync(int page, int pageSize)
         {
             var query = _context.Products
+                .AsNoTracking()
                 .Where(x => x.IsFeatured);
 
             var totalCount = await query.CountAsync();
