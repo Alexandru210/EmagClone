@@ -67,6 +67,13 @@ builder.Services.AddScoped<Application.Services.PhotoService>();
 builder.Services.AddScoped<Application.Services.ProductReviewService>();
 builder.Services.AddScoped<Application.Services.ProductSpecificationService>();
 
+
+var luceneIndexPath = builder.Configuration["Lucene:IndexPath"]!;
+
+builder.Services.AddSingleton(new Application.Services.LuceneIndexService(luceneIndexPath));
+
+
+
 // Add CORS
 builder.Services.AddCors(options =>
 {
@@ -86,6 +93,14 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+
+using var scope = app.Services.CreateScope();
+var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+var lucene = scope.ServiceProvider.GetRequiredService<Application.Services.LuceneIndexService>();
+var products = await db.Products.AsNoTracking().ToListAsync();
+var specs = await db.ProductSpecifications.AsNoTracking().ToListAsync();
+lucene.RebuildIndex(products, specs);
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();

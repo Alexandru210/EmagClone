@@ -30,6 +30,9 @@ namespace API.Controllers
         public async Task<ActionResult> AddSpec(int productId, [FromBody] ProductSpecificationDtoIn specDto)
         {
             var created = await _specsService.AddSpecAsync(productId, specDto);
+            //todo
+            //lucene.AddOrUpdateDocument(product, itsSpecs);
+            //lucene.RebuildIndex(allProducts, allSpecs);
 
             return CreatedAtAction(nameof(AddSpec), new { id = created.Id }, created);
         }
