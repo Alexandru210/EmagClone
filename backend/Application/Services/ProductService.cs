@@ -70,7 +70,6 @@ namespace Application.Services
                 {
                     Id = p.ProductId,
                     Name = p.Name,
-                    Description = p.Description,
                     Price = p.Price,
                     ImageFileName = _context.ProductImages
                                     .Where(img => img.ProductId == p.ProductId)
@@ -104,7 +103,6 @@ namespace Application.Services
                 {
                     Id = p.ProductId,
                     Name = p.Name,
-                    Description = p.Description,
                     Price = p.Price,
                     ImageFileName = _context.ProductImages
                                     .Where(img => img.ProductId == p.ProductId)
@@ -138,7 +136,6 @@ namespace Application.Services
                 {
                     Id = p.ProductId,
                     Name = p.Name,
-                    Description = p.Description,
                     Price = p.Price,
                     ImageFileName = _context.ProductImages
                                     .Where(img => img.ProductId == p.ProductId)

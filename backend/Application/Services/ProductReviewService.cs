@@ -22,6 +22,7 @@ namespace Application.Services
                                         where pr.ProductId == productId
                                         select new ProductReviewDtoOut
                                         {
+                                            ReviewId = pr.ReviewId,
                                             FirstName = u.FirstName,
                                             LastName = u.LastName,
                                             Title = pr.Title,

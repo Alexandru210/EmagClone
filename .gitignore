@@ -101,3 +101,4 @@ StyleCopReport.xml
 .builds
 *.svclog
 *.scc
+/backend/lucene-index
