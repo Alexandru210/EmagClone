@@ -1,0 +1,117 @@
+
+<div class="product-container" *ngIf="product">
+  <div class="product-gallery">
+    <div class="main-image">
+      <img 
+        [src]="getImageUrl(product.imageFileNames[selectedImageIndex])" 
+        [alt]="product.name"
+        class="product-image"
+        *ngIf="product.imageFileNames.length > 0">
+      
+      <!-- Navigation buttons -->
+      <div class="image-nav" *ngIf="product.imageFileNames.length > 1">
+        <button 
+          class="nav-btn prev-btn" 
+          (click)="previousImage()"
+          [disabled]="selectedImageIndex === 0">
+          &#8249;
+        </button>
+        <button 
+          class="nav-btn next-btn" 
+          (click)="nextImage()"
+          [disabled]="selectedImageIndex === product.imageFileNames.length - 1">
+          &#8250;
+        </button>
+      </div>
+      
+      <!-- Image indicator dots -->
+      <div class="image-indicators" *ngIf="product.imageFileNames.length > 1">
+        <span 
+          class="indicator" 
+          *ngFor="let image of product.imageFileNames; let i = index"
+          [class.active]="i === selectedImageIndex"
+          (click)="selectImage(i)">
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-details">
+    <h1 class="product-title">{{ product.name }}</h1>
+    
+    <div class="product-rating" *ngIf="product.reviews && product.reviews.length > 0">
+      <div class="stars">
+        <span 
+          class="star" 
+          *ngFor="let star of [1,2,3,4,5]" 
+          [class.filled]="star <= averageRating">
+          ★
+        </span>
+      </div>
+      <span class="rating-text">{{ averageRating | number:'1.1-1' }} ({{ product.reviews.length }} {{ product.reviews.length === 1 ? 'review' : 'reviews' }})</span>
+    </div>
+
+    <div class="product-price">
+      <span class="price">{{ product.price | number:'1.2-2' }} Lei</span>
+    </div>
+
+    <div class="product-description">
+      <h3>Description</h3>
+      <p>{{ product.description }}</p>
+    </div>
+
+    <div class="product-actions">
+      <button class="btn btn-primary" (click)="addToCart()">
+        <span class="btn-icon">🛒</span>
+        Add to Cart
+      </button>
+      <button class="btn btn-secondary" (click)="addToFavorites()">
+        <span class="btn-icon">❤️</span>
+        Add to Favorites
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="reviews-section" *ngIf="product && product.reviews && product.reviews.length > 0">
+  <h2>Customer Reviews</h2>
+  
+  <div class="review-summary">
+    <div class="average-rating">
+      <span class="large-rating">{{ averageRating | number:'1.1-1' }}</span>
+      <div class="stars">
+        <span 
+          class="star" 
+          *ngFor="let star of [1,2,3,4,5]" 
+          [class.filled]="star <= averageRating">
+          ★
+        </span>
+      </div>
+      <span class="total-reviews">{{ product.reviews.length }} {{ product.reviews.length === 1 ? 'review' : 'reviews' }}</span>
+    </div>
+  </div>
+
+  <div class="reviews-list">
+    <div class="review-item" *ngFor="let review of product.reviews">
+      <div class="review-header">
+        <div class="reviewer-info">
+          <span class="reviewer-name">{{ review.firstName }} {{ review.lastName }}</span>
+          <div class="review-stars">
+            <span 
+              class="star" 
+              *ngFor="let star of [1,2,3,4,5]" 
+              [class.filled]="star <= review.rating">
+              ★
+            </span>
+          </div>
+        </div>
+      </div>
+      <h4 class="review-title">{{ review.title }}</h4>
+      <p class="review-content">{{ review.content }}</p>
+    </div>
+  </div>
+</div>
+
+<div class="error-message" *ngIf="!product">
+  <p>Product not found or failed to load.</p>
+</div>
