@@ -8,6 +8,7 @@ import { RegisterComponent } from './features/register/register.component';
 import { MainLayoutComponent } from './core/layouts/main-layout/main-layout.component';
 import { BlankLayoutComponent } from './core/layouts/blank-layout/blank-layout.component';
 import { SearchComponent } from './features/search/search.component';
+import { ProductComponent } from './features/product/product.component';
 
 export const routes: Routes = [
   {
@@ -19,6 +20,7 @@ export const routes: Routes = [
       { path: 'favorites', component: FavoritesComponent},
       { path: 'account', component: AccountComponent },
       { path: 'search', component: SearchComponent},
+      { path: 'product/:id', component: ProductComponent}
     ]
   },
   {

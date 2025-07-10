@@ -1,8 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Product } from '../models/product.interface';
+import { ProductInfo } from '../models/product-info.interface';
 import { environment } from '../../../environments/environment.development';
+import { Product } from '../models/product.interface';
 
 @Injectable({
   providedIn: 'root'
@@ -12,12 +13,8 @@ export class ProductService {
 
   constructor(private http: HttpClient) { }
 
-  getProducts(): Observable<Product[]> {
-    return this.http.get<Product[]>(this.baseUrl);
-  }
-
-  getProduct(id: number): Observable<Product> {
-    return this.http.get<Product>(`${this.baseUrl}/${id}`);
+  getProduct(id: number): Observable<ProductInfo> {
+    return this.http.get<ProductInfo>(`${this.baseUrl}/${id}`);
   }
 
   getProductsByCategory(categoryId: number): Observable<Product[]> {
