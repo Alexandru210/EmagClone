@@ -5,6 +5,6 @@ export interface ProductInfo {
     name: string;
     description: string;
     price: number;
-    imagesFileNames: string[];
+    imageFileNames: string[];
     reviews?: ProductReview[];
 }
