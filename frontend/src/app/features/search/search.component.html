@@ -10,7 +10,7 @@
         <span class="results-count" *ngIf="!isLoading">
           {{ totalCount }} results found
           <span class="api-indicator" [class.alternative]="isUsingAlternativeApi">
-            ({{ isUsingAlternativeApi ? 'Alternative' : 'Default' }} API)
+            ({{ isUsingAlternativeApi ? 'Lucene' : 'Default' }} API)
           </span>
         </span>
         <div class="search-filters">
@@ -54,7 +54,7 @@
         <p class="text-muted">
           Try adjusting your search terms or 
           <span class="switch-api-link" (click)="toggleApiAndSearch()">
-            switch to {{ isUsingAlternativeApi ? 'default' : 'alternative' }} API
+            switch to {{ isUsingAlternativeApi ? 'default' : 'lucene' }} API
           </span>
         </p>
       </div>
@@ -114,7 +114,7 @@
     <div class="api-info mt-4" *ngIf="products.length > 0">
       <div class="alert alert-info">
         <i class="fa-solid fa-info-circle me-2"></i>
-        Currently using <strong>{{ isUsingAlternativeApi ? 'Alternative' : 'Default' }} API</strong>. 
+        Currently using <strong>{{ isUsingAlternativeApi ? 'Lucene' : 'Default' }} API</strong>. 
         You can switch APIs in the search bar above to get different results.
       </div>
     </div>

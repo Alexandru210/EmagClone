@@ -83,4 +83,8 @@ export class CartComponent implements OnInit, OnDestroy {
   getImageUrl(fileName: string): string {
     return this.imageService.getImageUrl(fileName);
   }
+
+  goToProduct(productId: number): void {
+    this.router.navigate(['/product', productId]);
+  }
 }
