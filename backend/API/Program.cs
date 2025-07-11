@@ -66,12 +66,12 @@ builder.Services.AddScoped<Application.Services.JwtService>();
 builder.Services.AddScoped<Application.Services.PhotoService>();
 builder.Services.AddScoped<Application.Services.ProductReviewService>();
 builder.Services.AddScoped<Application.Services.ProductSpecificationService>();
+builder.Services.AddScoped<Application.Services.CategoryService>();
 
 
 var luceneIndexPath = builder.Configuration["Lucene:IndexPath"]!;
 
 builder.Services.AddSingleton(new Application.Services.LuceneIndexService(luceneIndexPath));
-
 
 
 // Add CORS
