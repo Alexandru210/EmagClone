@@ -27,5 +27,23 @@ namespace API.Controllers
                 return BadRequest("Spec text required.");
             return Ok(_luceneService.SearchProductIdsBySpec(spec, page, size));
         }
+
+        [HttpGet("suggest")]
+        public ActionResult<IReadOnlyList<string>> Suggest(string prefix, int count = 10)
+        {
+            if (string.IsNullOrWhiteSpace(prefix))
+                return BadRequest("Prefix is required.");
+            return Ok(_luceneService.GetSuggestions(prefix, count));
+        }
+
+        /// Contextual suggestions with types - returns structured suggestions
+        [HttpGet("suggest-contextual")]
+        public ActionResult<IReadOnlyList<SuggestionResult>> SuggestContextual(string prefix, int count = 10)
+        {
+            if (string.IsNullOrWhiteSpace(prefix))
+                return BadRequest("Prefix is required.");
+
+            return Ok(_luceneService.GetContextualSuggestions(prefix, count));
+        }
     }
 }

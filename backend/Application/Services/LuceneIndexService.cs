@@ -131,7 +131,195 @@ namespace Application.Services
         }
 
         /// <summary>
+        /// Get predictive suggestions based on prefix matching.
+        /// This method uses multiple strategies to provide relevant suggestions.
+        /// </summary>
+        public IReadOnlyList<string> GetSuggestions(string prefix, int count = 10)
+        {
+            if (string.IsNullOrWhiteSpace(prefix))
+                return Array.Empty<string>();
+
+            var suggestions = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            using var reader = DirectoryReader.Open(_directory);
+            var searcher = new IndexSearcher(reader);
+
+            // Strategy 1: Prefix matching on product names
+            var prefixSuggestions = GetPrefixSuggestions(searcher, prefix, count);
+            foreach (var suggestion in prefixSuggestions)
+                suggestions.Add(suggestion);
+
+            // Strategy 2: Wildcard matching for partial words
+            if (suggestions.Count < count)
+            {
+                var wildcardSuggestions = GetWildcardSuggestions(searcher, prefix, count - suggestions.Count);
+                foreach (var suggestion in wildcardSuggestions)
+                    suggestions.Add(suggestion);
+            }
+
+            // Strategy 3: Fuzzy matching for typos
+            if (suggestions.Count < count && prefix.Length > 3)
+            {
+                var fuzzySuggestions = GetFuzzySuggestions(searcher, prefix, count - suggestions.Count);
+                foreach (var suggestion in fuzzySuggestions)
+                    suggestions.Add(suggestion);
+            }
+
+            return suggestions
+                .OrderBy(s => s.Length) // Prefer shorter matches
+                .ThenBy(s => s)         // Then alphabetically
+                .Take(count)
+                .ToList();
+        }
+
+        /// <summary>
+        /// Get suggestions using prefix queries on product names.
+        /// </summary>
+        private IEnumerable<string> GetPrefixSuggestions(IndexSearcher searcher, string prefix, int maxResults)
+        {
+            try
+            {
+                var prefixQuery = new PrefixQuery(new Term("NameSuggest", prefix.ToLowerInvariant()));
+                var hits = searcher.Search(prefixQuery, maxResults * 2).ScoreDocs; // Get more than needed for filtering
+
+                return hits
+                    .Select(sd => searcher.Doc(sd.Doc).Get("Name"))
+                    .Where(name => !string.IsNullOrEmpty(name))
+                    .Distinct(StringComparer.OrdinalIgnoreCase)
+                    .Take(maxResults);
+            }
+            catch
+            {
+                return Enumerable.Empty<string>();
+            }
+        }
+
+        /// <summary>
+        /// Get suggestions using wildcard queries.
+        /// </summary>
+        private IEnumerable<string> GetWildcardSuggestions(IndexSearcher searcher, string prefix, int maxResults)
+        {
+            try
+            {
+                var wildcardQuery = new WildcardQuery(new Term("NameSuggest", $"{prefix.ToLowerInvariant()}*"));
+                var hits = searcher.Search(wildcardQuery, maxResults * 2).ScoreDocs;
+
+                return hits
+                    .Select(sd => searcher.Doc(sd.Doc).Get("Name"))
+                    .Where(name => !string.IsNullOrEmpty(name))
+                    .Distinct(StringComparer.OrdinalIgnoreCase)
+                    .Take(maxResults);
+            }
+            catch
+            {
+                return Enumerable.Empty<string>();
+            }
+        }
+
+        /// <summary>
+        /// Get suggestions using fuzzy queries for typo tolerance.
+        /// </summary>
+        private IEnumerable<string> GetFuzzySuggestions(IndexSearcher searcher, string prefix, int maxResults)
+        {
+            try
+            {
+                var fuzzyQuery = new FuzzyQuery(new Term("NameSuggest", prefix.ToLowerInvariant()), 1);
+                var hits = searcher.Search(fuzzyQuery, maxResults * 2).ScoreDocs;
+
+                return hits
+                    .Select(sd => searcher.Doc(sd.Doc).Get("Name"))
+                    .Where(name => !string.IsNullOrEmpty(name))
+                    .Distinct(StringComparer.OrdinalIgnoreCase)
+                    .Take(maxResults);
+            }
+            catch
+            {
+                return Enumerable.Empty<string>();
+            }
+        }
+
+        /// <summary>
+        /// Enhanced method to get contextual suggestions including spec keys and popular terms.
+        /// </summary>
+        public IReadOnlyList<SuggestionResult> GetContextualSuggestions(string prefix, int count = 10)
+        {
+            if (string.IsNullOrWhiteSpace(prefix))
+                return Array.Empty<SuggestionResult>();
+
+            var suggestions = new List<SuggestionResult>();
+
+            using var reader = DirectoryReader.Open(_directory);
+            var searcher = new IndexSearcher(reader);
+
+            // Get product name suggestions
+            var productSuggestions = GetPrefixSuggestions(searcher, prefix, count)
+                .Select(name => new SuggestionResult(name, SuggestionType.ProductName))
+                .ToList();
+
+            suggestions.AddRange(productSuggestions);
+
+            // Get spec key suggestions if we have room
+            if (suggestions.Count < count)
+            {
+                var specSuggestions = GetSpecKeySuggestions(searcher, prefix, count - suggestions.Count)
+                    .Select(spec => new SuggestionResult(spec, SuggestionType.SpecificationKey))
+                    .ToList();
+
+                suggestions.AddRange(specSuggestions);
+            }
+
+            return suggestions
+                .OrderBy(s => s.Type == SuggestionType.ProductName ? 0 : 1) // Prioritize product names
+                .ThenBy(s => s.Text.Length)
+                .Take(count)
+                .ToList();
+        }
+
+        /// <summary>
+        /// Get suggestions from specification keys.
+        /// </summary>
+        private IEnumerable<string> GetSpecKeySuggestions(IndexSearcher searcher, string prefix, int maxResults)
+        {
+            try
+            {
+                var specKeys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                var query = new MatchAllDocsQuery();
+                var hits = searcher.Search(query, int.MaxValue).ScoreDocs;
+
+                foreach (var hit in hits.Take(1000)) // Limit for performance
+                {
+                    var doc = searcher.Doc(hit.Doc);
+                    var specsText = doc.Get("Specs");
+
+                    if (!string.IsNullOrEmpty(specsText))
+                    {
+                        var specs = specsText.Split('|', StringSplitOptions.RemoveEmptyEntries);
+                        foreach (var spec in specs)
+                        {
+                            var keyValuePair = spec.Split(':', 2);
+                            if (keyValuePair.Length == 2)
+                            {
+                                var key = keyValuePair[0].Trim();
+                                if (key.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                                {
+                                    specKeys.Add(key);
+                                }
+                            }
+                        }
+                    }
+                }
+
+                return specKeys.Take(maxResults);
+            }
+            catch
+            {
+                return Enumerable.Empty<string>();
+            }
+        }
+
+        /// <summary>
         /// Build a Lucene Document for a product, merging its specs.
+        /// Enhanced with suggestion fields.
         /// </summary>
         private Document ToDocument(
             Product product,
@@ -144,13 +332,16 @@ namespace Application.Services
                 new TextField(  "Name",        product.Name,                  Field.Store.YES),
                 new TextField(  "Description", product.Description ?? string.Empty, Field.Store.NO),
                 new StringField("Category",    product.CategoryId.ToString(), Field.Store.YES),
+                
+                // Add suggestion field - lowercase, not analyzed for prefix matching
+                new StringField("NameSuggest", product.Name.ToLowerInvariant(), Field.Store.NO),
             };
 
             if (specs.Any())
             {
                 var specsText = string.Join(" | ",
                     specs.Select(s => $"{s.Key}: {s.Value}"));
-                doc.Add(new TextField("Specs", specsText, Field.Store.NO));
+                doc.Add(new TextField("Specs", specsText, Field.Store.YES)); // Changed to Store.YES for suggestion extraction
             }
 
             return doc;
@@ -158,4 +349,13 @@ namespace Application.Services
     }
 
     public record SearchResult(int Id, string Name, float Score);
+
+    public record SuggestionResult(string Text, SuggestionType Type);
+
+    public enum SuggestionType
+    {
+        ProductName,
+        SpecificationKey,
+        SpecificationValue
+    }
 }
