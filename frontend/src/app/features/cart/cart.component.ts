@@ -3,6 +3,7 @@ import { Subject, takeUntil } from 'rxjs';
 import { CartService } from '../../core/services/cart.service';
 import { Cart } from '../../core/models/cart.interface';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-cart',
@@ -15,7 +16,10 @@ export class CartComponent implements OnInit, OnDestroy {
   isLoading = false;
   private destroy$ = new Subject<void>();
 
-  constructor(private cartService: CartService) {}
+  constructor(
+    private cartService: CartService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     this.cartService.cart$
@@ -66,8 +70,11 @@ export class CartComponent implements OnInit, OnDestroy {
   }
 
   proceedToCheckout(): void {
-    // Implement checkout logic here
-    console.log('Proceeding to checkout with items:', this.cart.items);
-    // You can navigate to checkout page or open checkout modal
+    this.clearCart();
+    this.goToCheckout();
+  }
+
+  goToCheckout(): void {
+    this.router.navigate(['/checkout']);
   }
 }

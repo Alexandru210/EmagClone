@@ -1,4 +1,3 @@
-<!-- cart.component.html -->
 <div class="cart-container">
   <div class="cart-header">
     <h2>Shopping Cart</h2>
@@ -61,12 +60,12 @@
         <span class="summary-value">${{ cart.totalPrice.toFixed(2) }}</span>
       </div>
       <div class="summary-row">
-        <span class="summary-label">Tax (8.25%):</span>
-        <span class="summary-value">${{ (cart.totalPrice * 0.0825).toFixed(2) }}</span>
+        <span class="summary-label">Tax (21%):</span>
+        <span class="summary-value">${{ (cart.totalPrice * 0.21).toFixed(2) }}</span>
       </div>
       <div class="summary-row total-row">
         <span class="summary-label">Total:</span>
-        <span class="summary-value">${{ (cart.totalPrice * 1.0825).toFixed(2) }}</span>
+        <span class="summary-value">${{ (cart.totalPrice * 1.21).toFixed(2) }}</span>
       </div>
     </div>
 
