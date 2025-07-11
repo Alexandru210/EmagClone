@@ -127,6 +127,17 @@
   </div>
 </div>
 
+<!-- Product Specifications Section -->
+<div class="product-specifications" *ngIf="specifications && specifications.length > 0">
+  <h3>Specifications</h3>
+  <div class="specifications-grid">
+    <div class="spec-item" *ngFor="let spec of specifications">
+      <div class="spec-label">{{ spec.key }}</div>
+      <div class="spec-value">{{ spec.value }}</div>
+    </div>
+  </div>
+</div>
+
 <div class="reviews-section" *ngIf="product && product.reviews && product.reviews.length > 0">
   <h2>Customer Reviews</h2>
   

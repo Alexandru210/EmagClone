@@ -1,6 +1,7 @@
 export interface ProductSpecification {
     id: number;
-    name: string;
+    key: string;
     value: string;
-    productId: number;
+    group: string;
+    displayOrder: number;
 }

@@ -4,10 +4,11 @@ import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { ProductInfo } from '../../core/models/product-info.interface';
 import { ImageService } from '../../core/services/image.service';
-import { CartService } from '../../core/services/cart.service'; // Add this import
+import { CartService } from '../../core/services/cart.service';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { Product } from '../../core/models/product.interface';
+import { ProductSpecification } from '../../core/models/product-specification.interface'
 
 @Component({
   selector: 'app-product',
@@ -17,6 +18,7 @@ import { Product } from '../../core/models/product.interface';
 })
 export class ProductComponent implements OnInit, OnDestroy {
   product!: ProductInfo;
+  specifications: ProductSpecification[] = [];
   selectedImageIndex = 0;
   quantity = 1;
   isAddingToCart = false;
@@ -41,6 +43,8 @@ export class ProductComponent implements OnInit, OnDestroy {
           console.error('Error fetching product:', err);
         }
       });
+
+      this.loadProductSpecifications(+id);
     } else {
       console.error('No product ID provided in route');
     }
@@ -78,6 +82,20 @@ export class ProductComponent implements OnInit, OnDestroy {
     
     const total = this.product.reviews.reduce((sum, review) => sum + review.rating, 0);
     return total / this.product.reviews.length;
+  }
+
+  // Specifications methods
+  loadProductSpecifications(productId: number): void {
+    this.productService.getProductSpecifications(productId)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (specifications) => {
+          this.specifications = specifications.sort((a, b) => a.displayOrder - b.displayOrder);
+        },
+        error: (err) => {
+          console.error('Error fetching product specifications:', err);
+        }
+      });
   }
 
   // Quantity control methods

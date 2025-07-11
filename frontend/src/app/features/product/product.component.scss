@@ -559,3 +559,59 @@
     font-size: 18px;
   }
 }
+
+.product-specifications {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+
+  h3 {
+    margin: 0 0 1rem 0;
+    color: #333;
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+
+  .specifications-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .spec-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem;
+    background-color: white;
+    border-radius: 6px;
+    border: 1px solid #e9ecef;
+    transition: all 0.2s ease;
+
+    &:hover {
+      border-color: #007bff;
+      box-shadow: 0 2px 4px rgba(0, 123, 255, 0.1);
+    }
+
+    .spec-label {
+      font-weight: 600;
+      color: #495057;
+      font-size: 0.9rem;
+      flex: 1;
+    }
+
+    .spec-value {
+      color: #333;
+      font-size: 0.9rem;
+      text-align: right;
+      font-weight: 500;
+      margin-left: 1rem;
+    }
+  }
+}
