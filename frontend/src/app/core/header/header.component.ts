@@ -5,8 +5,9 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { CartService } from '../../core/services/cart.service';
 import { Subject } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
+import { debounceTime, distinctUntilChanged, filter, map, switchMap, takeUntil } from 'rxjs/operators';
 import { Cart } from '../models/cart.interface';
+import { SearchService } from '../services/search.service';
 
 @Component({
   selector: 'app-header',
@@ -21,11 +22,14 @@ export class HeaderComponent implements OnInit, OnDestroy {
   highlightedIndex = -1;
   cart: Cart = { items: [], totalItems: 0, totalPrice: 0 };
   useAlternativeApi = false;
+
   private destroy$ = new Subject<void>();
+  private input$ = new Subject<string>();
 
   constructor(
     private router: Router,
-    private cartService: CartService
+    private cartService: CartService,
+    private searchService: SearchService
   ) {}
 
   ngOnInit(): void {
@@ -41,6 +45,23 @@ export class HeaderComponent implements OnInit, OnDestroy {
     if (savedApiPreference !== null) {
       this.useAlternativeApi = JSON.parse(savedApiPreference);
     }
+
+    this.input$.pipe(
+      map(q => q.trim()),
+      filter(q => q.length > 0),
+      debounceTime(300),
+      distinctUntilChanged(),
+      switchMap(q => this.searchService.getLuceneSuggestions(q)),
+      takeUntil(this.destroy$)
+    ).subscribe(
+      suggestions => {
+        this.suggestions = suggestions;
+        this.highlightedIndex = -1;
+      },
+      () => this.clearSuggestions()
+    );
+
+    console.log(this.suggestions)
   }
 
   ngOnDestroy(): void {
@@ -61,55 +82,17 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
 
   onSearchInput(): void {
-    // Implement your search suggestions logic here
-    // You can now use different APIs based on this.useAlternativeApi
     if (!this.searchQuery.trim()) {
       this.clearSuggestions();
       return;
     }
-    
-    // Example: Call different suggestion APIs based on the toggle
-    if (this.useAlternativeApi) {
-      this.getAlternativeApiSuggestions();
-    } else {
-      this.getDefaultApiSuggestions();
-    }
+    this.input$.next(this.searchQuery);
   }
 
   onApiToggleChange(): void {
-    // Save the API preference to localStorage
     localStorage.setItem('useAlternativeApi', JSON.stringify(this.useAlternativeApi));
-    
-    // Clear current suggestions when switching APIs
     this.clearSuggestions();
-    
-    // If there's a current search query, refresh suggestions with new API
-    if (this.searchQuery.trim()) {
-      this.onSearchInput();
-    }
-    
-    // Optional: Emit event or call service to notify other components
-    console.log(`Switched to ${this.useAlternativeApi ? 'lucene' : 'default'} API`);
-  }
-
-  private getDefaultApiSuggestions(): void {
-    // Implement your default API suggestions logic here
-    // Example placeholder:
-    // this.searchService.getDefaultSuggestions(this.searchQuery)
-    //   .subscribe(suggestions => this.suggestions = suggestions);
-    
-    // For now, just a placeholder
-    this.suggestions = [];
-  }
-
-  private getAlternativeApiSuggestions(): void {
-    // Implement your alternative API suggestions logic here
-    // Example placeholder:
-    // this.searchService.getAlternativeSuggestions(this.searchQuery)
-    //   .subscribe(suggestions => this.suggestions = suggestions);
-    
-    // For now, just a placeholder
-    this.suggestions = [];
+    if (this.searchQuery.trim()) this.input$.next(this.searchQuery);
   }
 
   selectSuggestion(suggestion: string): void {
