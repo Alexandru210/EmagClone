@@ -57,6 +57,38 @@ namespace Application.Services
             return product;
         }
 
+        public async Task<PaginatedResult<ProductDto>> GetAllProductsAsync(int page, int pageSize)
+        {
+            var query = _context.Products.AsNoTracking();
+
+            var totalCount = await query.CountAsync();
+
+            var products = await query
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .Select(p => new ProductDto
+                {
+                    Id = p.ProductId,
+                    Name = p.Name,
+                    Price = p.Price,
+                    CategoryId = p.CategoryId,
+                    ImageFileName = _context.ProductImages
+                                        .Where(img => img.ProductId == p.ProductId)
+                                        .OrderBy(img => img.CreatedAt)
+                                        .Select(img => img.FileName)
+                                        .FirstOrDefault()
+                })
+                .ToListAsync();
+
+            return new PaginatedResult<ProductDto>
+            {
+                Items = products,
+                Page = page,
+                PageSize = pageSize,
+                TotalCount = totalCount
+            };
+        }
+
         public async Task<PaginatedResult<ProductDto>> GetProductsByCategoryAsync(int categoryId, int page, int pageSize)
         {
             var query = _context.Products
@@ -106,6 +138,7 @@ namespace Application.Services
                     Id = p.ProductId,
                     Name = p.Name,
                     Price = p.Price,
+                    CategoryId = p.CategoryId,
                     ImageFileName = _context.ProductImages
                                     .Where(img => img.ProductId == p.ProductId)
                                     .OrderBy(img => img.CreatedAt)

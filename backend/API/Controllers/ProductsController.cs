@@ -34,6 +34,16 @@ namespace API.Controllers
             return Ok(products);
         }
 
+        [HttpGet()]
+        public async Task<ActionResult<PaginatedResult<ProductDto>>> GetAllProducts([FromQuery] int page = 1, [FromQuery] int pageSize = 100)
+        {
+            var products = await _productService.GetAllProductsAsync(page, pageSize);
+
+            return Ok(products);
+        }
+
+
+
         [HttpGet("search")]
         public async Task<ActionResult<PaginatedResult<ProductDto>>> SearchProducts([FromQuery] string searchTerm, [FromQuery] int page = 1, [FromQuery] int pageSize = 12)
         {
