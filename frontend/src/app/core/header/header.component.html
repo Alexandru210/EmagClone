@@ -1,7 +1,7 @@
 <nav class="navbar navbar-expand-lg fixed-top bg-white shadow-sm" role="navigation" aria-label="Main navigation">
   <div class="container-fluid">
     <!-- Logo -->    
-    <a class="navbar-brand" href="/">
+    <a class="navbar-brand" (click)="goToHome()" style="cursor: pointer;">
       <img src="emagclone-logo.svg" alt="eMAGClone">
     </a>
 
@@ -21,28 +21,56 @@
             class="list-group position-absolute w-100 z-3"
             role="listbox" aria-label="Search suggestions">
           <li *ngFor="let s of suggestions; let i = index"
-              class="list-group-item"
+              class="list-group-item list-group-item-action"
               role="option"
               [attr.aria-selected]="i === highlightedIndex"
-              (click)="selectSuggestion(s)">
+              [class.active]="i === highlightedIndex"
+              (click)="selectSuggestion(s)"
+              (mouseenter)="highlightedIndex = i">
             {{ s }}
           </li>
         </ul>
     </form>
 
     <!-- Icons -->
-    <div class="d-flex gap-3">
-      <a routerLink="/account" aria-label="My account">
+    <div class="d-flex gap-3 align-items-center">
+      <!-- Account -->
+      <a class="nav-icon-link" 
+         (click)="goToAccount()" 
+         aria-label="My account"
+         title="My Account">
         <i class="fa-solid fa-user"></i>
       </a>
-      <a routerLink="/favorites" aria-label="Favorites">
+
+      <!-- Favorites -->
+      <a class="nav-icon-link" 
+         (click)="goToFavorites()" 
+         aria-label="Favorites"
+         title="Favorites">
         <i class="fa-solid fa-heart"></i>
       </a>
-      <a routerLink="/cart" class="position-relative" aria-label="Shopping cart">
+
+      <!-- Cart with enhanced styling -->
+      <a class="nav-icon-link position-relative cart-link" 
+         (click)="goToCart()" 
+         aria-label="Shopping cart"
+         [title]="'Shopping cart - ' + cartCount + ' items - ' + (cartTotal | number:'1.2-2') + ' Lei'">
         <i class="fa-solid fa-cart-shopping"></i>
-        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-          {{ cartCount() }}
+        
+        <!-- Cart badge with animation -->
+        <span class="cart-badge" 
+              [class.visible]="hasCartItems"
+              [class.animate]="hasCartItems">
+          {{ cartCount }}
         </span>
+        
+        <!-- Cart preview tooltip (optional) -->
+        <div class="cart-tooltip" *ngIf="hasCartItems">
+          <div class="cart-tooltip-content">
+            <span class="cart-items-count">{{ cartCount }} item{{ cartCount !== 1 ? 's' : '' }}</span>
+            <span class="cart-total-price">{{ cartTotal | number:'1.2-2' }} Lei</span>
+          </div>
+        </div>
       </a>
     </div>
   </div>
