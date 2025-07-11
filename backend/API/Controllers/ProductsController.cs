@@ -45,6 +45,17 @@ namespace API.Controllers
             return Ok(products);
         }
 
+        [HttpGet("search/lucene")]
+        public async Task<ActionResult<PaginatedResult<ProductDto>>> SearchLuceneProducts([FromQuery] string spec, [FromQuery] int page = 1, [FromQuery] int pageSize = 12)
+        {
+            if (string.IsNullOrEmpty(spec))
+                return BadRequest("Search term is required");
+
+            var products = await _productService.SearchLuceneProductsAsync(spec, page, pageSize);
+
+            return Ok(products);
+        }
+
         [HttpGet("featured")]
         public async Task<ActionResult<PaginatedResult<ProductDto>>> GetFeaturedProducts([FromQuery] int page = 1, [FromQuery] int pageSize = 12)
         {

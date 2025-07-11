@@ -7,23 +7,25 @@ namespace API.Controllers
     [Route("api/[controller]")]
     public class SearchController : ControllerBase
     {
-        private readonly LuceneIndexService _lucene;
-        public SearchController(LuceneIndexService lucene) => _lucene = lucene;
+        private readonly LuceneIndexService _luceneService;
+        public SearchController(LuceneIndexService lucene) => _luceneService = lucene;
 
         // Full-text search (Name/Description/Specs)
         [HttpGet]
-        public ActionResult<IReadOnlyList<SearchResult>> Get(string q, int page = 1, int size = 12)
+        public ActionResult<IReadOnlyList<SearchResult>> Get(string query, int page = 1, int size = 12)
         {
-            if (string.IsNullOrWhiteSpace(q)) return BadRequest("Query is required.");
-            return Ok(_lucene.Search(q, page, size));
+            if (string.IsNullOrWhiteSpace(query))
+                return BadRequest("Query is required.");
+            return Ok(_luceneService.Search(query, page, size));
         }
 
         // Specs-only lookup (returns just IDs)
         [HttpGet("spec-ids")]
         public ActionResult<IReadOnlyList<int>> SpecIds(string spec, int page = 1, int size = 12)
         {
-            if (string.IsNullOrWhiteSpace(spec)) return BadRequest("Spec text required.");
-            return Ok(_lucene.SearchProductIdsBySpec(spec, page, size));
+            if (string.IsNullOrWhiteSpace(spec))
+                return BadRequest("Spec text required.");
+            return Ok(_luceneService.SearchProductIdsBySpec(spec, page, size));
         }
     }
 }

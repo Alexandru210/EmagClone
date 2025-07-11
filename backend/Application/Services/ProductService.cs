@@ -7,10 +7,12 @@ namespace Application.Services
     public class ProductService
     {
         private readonly AppDbContext _context;
+        private readonly LuceneIndexService _luceneService;
 
-        public ProductService(AppDbContext context)
+        public ProductService(AppDbContext context, LuceneIndexService luceneService)
         {
             _context = context;
+            _luceneService = luceneService;
         }
 
         public async Task<ProductInfoDto?> GetProductByIdAsync(int productId)
@@ -93,6 +95,41 @@ namespace Application.Services
             var query = _context.Products
                 .AsNoTracking()
                 .Where(p => p.Name.Contains(searchTerm) || p.Description.Contains(searchTerm));
+
+            var totalCount = await query.CountAsync();
+
+            var products = await query
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .Select(p => new ProductDto
+                {
+                    Id = p.ProductId,
+                    Name = p.Name,
+                    Price = p.Price,
+                    ImageFileName = _context.ProductImages
+                                    .Where(img => img.ProductId == p.ProductId)
+                                    .OrderBy(img => img.CreatedAt)
+                                    .Select(img => img.FileName)
+                                    .FirstOrDefault()
+                })
+                .ToListAsync();
+
+            return new PaginatedResult<ProductDto>
+            {
+                Items = products,
+                Page = page,
+                PageSize = pageSize,
+                TotalCount = totalCount
+            };
+        }
+
+        public async Task<PaginatedResult<ProductDto>> SearchLuceneProductsAsync(string spec, int page, int pageSize)
+        {
+            var productIds = _luceneService.SearchProductIdsBySpec(spec, page, pageSize);
+
+            var query = _context.Products
+                .AsNoTracking()
+                .Where(p => productIds.Contains(p.ProductId));
 
             var totalCount = await query.CountAsync();
 
