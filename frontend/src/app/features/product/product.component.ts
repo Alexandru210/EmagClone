@@ -4,6 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { ProductInfo } from '../../core/models/product-info.interface';
 import { ImageService } from '../../core/services/image.service';
+import { Subject } from 'rxjs';
 
 @Component({
   selector: 'app-product',
@@ -14,6 +15,8 @@ import { ImageService } from '../../core/services/image.service';
 export class ProductComponent implements OnInit {
   product!: ProductInfo;
   selectedImageIndex = 0;
+  private destroy$ = new Subject<void>();
+  
 
   constructor(
     private route: ActivatedRoute,
@@ -34,6 +37,11 @@ export class ProductComponent implements OnInit {
     } else {
       console.error('No product ID provided in route');
     }
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   getImageUrl(fileName: string): string {
