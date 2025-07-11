@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { ProductInfo } from '../models/product-info.interface';
 import { environment } from '../../../environments/environment.development';
 import { Product } from '../models/product.interface';
+import { PaginatedResult } from '../models/paginated-result.interface';
 
 @Injectable({
   providedIn: 'root'
@@ -21,13 +22,19 @@ export class ProductService {
     return this.http.get<Product[]>(`${this.baseUrl}/category/${categoryId}`);
   }
 
-  getFeaturedProducts(): Observable<Product[]> {
-    return this.http.get<Product[]>(`${this.baseUrl}/featured`);
-  }
-
-  searchProducts(searchTerm: string): Observable<Product[]> {
-    return this.http.get<Product[]>(`${this.baseUrl}/search`, {
+  searchProducts(searchTerm: string): Observable<PaginatedResult<Product>> {
+    return this.http.get<PaginatedResult<Product>>(`${this.baseUrl}/search`, {
       params: { searchTerm }
     });
+  }
+
+  searchLuceneProducts(spec: string): Observable<PaginatedResult<Product>> {
+    return this.http.get<PaginatedResult<Product>>(`${this.baseUrl}/search/lucene`, {
+      params: { spec }
+    });
+  }
+
+  getFeaturedProducts(): Observable<Product[]> {
+    return this.http.get<Product[]>(`${this.baseUrl}/featured`);
   }
 }

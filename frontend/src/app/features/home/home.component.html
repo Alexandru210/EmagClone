@@ -43,14 +43,14 @@
       @for (product of featuredProducts; track product.id) {
         <div class="col">
           <div class="card h-100">
-            @if (product.images && product.images.length > 0) {
-              <img [src]="product.images[0].url" 
+            @if (product.imageFileName) {
+              <img [src]="product.imageFileName" [alt]="product.name" />
+              <!-- <img [src]="product.images[0].url" 
                    [alt]="product.name"
-                   class="card-img-top">
+                   class="card-img-top"> -->
             }
             <div class="card-body">
               <h5 class="card-title text-truncate-2">{{product.name}}</h5>
-              <p class="card-text text-truncate-2">{{product.description}}</p>
               <div class="d-flex justify-content-between align-items-center">
                 <span class="price">{{product.price | currency}}</span>
                 <button class="btn btn-primary">
