@@ -4,6 +4,7 @@ import { CartService } from '../../core/services/cart.service';
 import { Cart } from '../../core/models/cart.interface';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { ImageService } from '../../core/services/image.service';
 
 @Component({
   selector: 'app-cart',
@@ -18,7 +19,8 @@ export class CartComponent implements OnInit, OnDestroy {
 
   constructor(
     private cartService: CartService,
-    private router: Router
+    private router: Router,
+    private imageService: ImageService,
   ) {}
 
   ngOnInit(): void {
@@ -76,5 +78,9 @@ export class CartComponent implements OnInit, OnDestroy {
 
   goToCheckout(): void {
     this.router.navigate(['/checkout']);
+  }
+
+  getImageUrl(fileName: string): string {
+    return this.imageService.getImageUrl(fileName);
   }
 }

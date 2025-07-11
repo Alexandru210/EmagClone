@@ -7,6 +7,7 @@ import { takeUntil, debounceTime, distinctUntilChanged, switchMap, catchError } 
 import { ProductService } from '../../core/services/product.service';
 import { Product } from '../../core/models/product.interface';
 import { ImageService } from '../../core/services/image.service';
+import { CartService } from '../../core/services/cart.service';
 
 @Component({
   selector: 'app-search',
@@ -33,6 +34,7 @@ export class SearchComponent implements OnInit, OnDestroy {
     private router: Router,
     private productService: ProductService,
     private imageService: ImageService,
+    private cartService: CartService
   ) {}
 
   ngOnInit(): void {
@@ -171,9 +173,7 @@ export class SearchComponent implements OnInit, OnDestroy {
 
   addToCart(product: Product, event: Event): void {
     event.stopPropagation();
-    // Implement your cart service logic here
-    console.log('Adding to cart:', product);
-    // this.cartService.addToCart(product);
+    this.cartService.addToCart(product);
   }
 
   // toggleFavorite(product: Product, event: Event): void {
@@ -185,7 +185,6 @@ export class SearchComponent implements OnInit, OnDestroy {
   // }
 
   getImageUrl(fileName: string): string {
-    console.log(this.imageService.getImageUrl(fileName));
     return this.imageService.getImageUrl(fileName);
   }
 

@@ -8,7 +8,8 @@
     <div class="cart-items">
       <div class="cart-item" *ngFor="let item of cart.items">
         <div class="item-image">
-          <img [src]="item.product.imageFileName" [alt]="item.product.name" />
+          <img [src]="getImageUrl(item.product.imageFileName)" 
+               [alt]="item.product.name">
         </div>
         
         <div class="item-details">
