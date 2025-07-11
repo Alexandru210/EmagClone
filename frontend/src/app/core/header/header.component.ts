@@ -60,8 +60,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
       },
       () => this.clearSuggestions()
     );
-
-    console.log(this.suggestions)
   }
 
   ngOnDestroy(): void {

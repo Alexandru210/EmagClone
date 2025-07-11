@@ -19,8 +19,8 @@ export class ProductService {
     return this.http.get<ProductInfo>(`${this.baseUrl}/products/${id}`);
   }
 
-  getProductsByCategory(categoryId: number): Observable<Product[]> {
-    return this.http.get<Product[]>(`${this.baseUrl}/products/category/${categoryId}`);
+  getProductsByCategory(categoryId: number): Observable<PaginatedResult<Product>> {
+    return this.http.get<PaginatedResult<Product>>(`${this.baseUrl}/products/category/${categoryId}`);
   }
 
   getAllProducts(): Observable<PaginatedResult<Product>> {
@@ -39,8 +39,8 @@ export class ProductService {
     });
   }
 
-  getFeaturedProducts(): Observable<Product[]> {
-    return this.http.get<Product[]>(`${this.baseUrl}/products/featured`);
+  getFeaturedProducts(): Observable<PaginatedResult<Product>> {
+    return this.http.get<PaginatedResult<Product>>(`${this.baseUrl}/products/featured`);
   }
 
   getProductSpecifications(productId: number): Observable<ProductSpecification[]> {

@@ -48,7 +48,7 @@ export class HomeComponent implements OnInit {
 
   private loadFeaturedProducts(): void {
     this.productService.getFeaturedProducts().subscribe({
-      next: products => this.featuredProducts = products,
+      next: result => this.featuredProducts = result.items,
       error: err => console.error('Error loading featured products:', err)
     });
   }
@@ -97,15 +97,6 @@ export class HomeComponent implements OnInit {
 
   private startCarousel(): void {
     setInterval(() => this.nextSlide(), 5000);
-  }
-
-  /** trackBy functions for performance **/
-  trackByCategory(_: number, group: ProductGroup): string {
-    return group.categoryName;
-  }
-
-  trackByProduct(_: number, product: Product): number {
-    return product.categoryId!;
   }
 
   getImageUrl(fileName: string): string {
