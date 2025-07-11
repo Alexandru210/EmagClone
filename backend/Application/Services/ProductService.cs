@@ -26,6 +26,7 @@ namespace Application.Services
                     Name = p.Name,
                     Description = p.Description,
                     Price = p.Price,
+                    CategoryId = p.CategoryId,
 
                     ImageFileNames = _context.ProductImages
                                     .AsNoTracking()
@@ -105,6 +106,7 @@ namespace Application.Services
                     Id = p.ProductId,
                     Name = p.Name,
                     Price = p.Price,
+                    CategoryId = p.CategoryId,
                     ImageFileName = _context.ProductImages
                                     .Where(img => img.ProductId == p.ProductId)
                                     .OrderBy(img => img.CreatedAt)
@@ -174,6 +176,7 @@ namespace Application.Services
                     Id = p.ProductId,
                     Name = p.Name,
                     Price = p.Price,
+                    CategoryId = p.CategoryId,
                     ImageFileName = _context.ProductImages
                                     .Where(img => img.ProductId == p.ProductId)
                                     .OrderBy(img => img.CreatedAt)
@@ -207,6 +210,7 @@ namespace Application.Services
                     Id = p.ProductId,
                     Name = p.Name,
                     Price = p.Price,
+                    CategoryId = p.CategoryId,
                     ImageFileName = _context.ProductImages
                                     .Where(img => img.ProductId == p.ProductId)
                                     .OrderBy(img => img.CreatedAt)
