@@ -20,6 +20,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   suggestions: string[] = [];
   highlightedIndex = -1;
   cart: Cart = { items: [], totalItems: 0, totalPrice: 0 };
+  useAlternativeApi = false;
   private destroy$ = new Subject<void>();
 
   constructor(
@@ -34,6 +35,12 @@ export class HeaderComponent implements OnInit, OnDestroy {
       .subscribe(cart => {
         this.cart = cart;
       });
+
+    // Load saved API preference from localStorage
+    const savedApiPreference = localStorage.getItem('useAlternativeApi');
+    if (savedApiPreference !== null) {
+      this.useAlternativeApi = JSON.parse(savedApiPreference);
+    }
   }
 
   ngOnDestroy(): void {
@@ -44,7 +51,10 @@ export class HeaderComponent implements OnInit, OnDestroy {
   onSearch(): void {
     if (this.searchQuery.trim()) {
       this.router.navigate(['/search'], { 
-        queryParams: { q: this.searchQuery.trim() } 
+        queryParams: { 
+          q: this.searchQuery.trim(),
+          api: this.useAlternativeApi ? 'lucene' : 'default' 
+        } 
       });
       this.clearSuggestions();
     }
@@ -52,11 +62,54 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   onSearchInput(): void {
     // Implement your search suggestions logic here
-    // For now, just clear suggestions if empty
+    // You can now use different APIs based on this.useAlternativeApi
     if (!this.searchQuery.trim()) {
       this.clearSuggestions();
+      return;
     }
-    // You can add actual search suggestions API call here
+    
+    // Example: Call different suggestion APIs based on the toggle
+    if (this.useAlternativeApi) {
+      this.getAlternativeApiSuggestions();
+    } else {
+      this.getDefaultApiSuggestions();
+    }
+  }
+
+  onApiToggleChange(): void {
+    // Save the API preference to localStorage
+    localStorage.setItem('useAlternativeApi', JSON.stringify(this.useAlternativeApi));
+    
+    // Clear current suggestions when switching APIs
+    this.clearSuggestions();
+    
+    // If there's a current search query, refresh suggestions with new API
+    if (this.searchQuery.trim()) {
+      this.onSearchInput();
+    }
+    
+    // Optional: Emit event or call service to notify other components
+    console.log(`Switched to ${this.useAlternativeApi ? 'lucene' : 'default'} API`);
+  }
+
+  private getDefaultApiSuggestions(): void {
+    // Implement your default API suggestions logic here
+    // Example placeholder:
+    // this.searchService.getDefaultSuggestions(this.searchQuery)
+    //   .subscribe(suggestions => this.suggestions = suggestions);
+    
+    // For now, just a placeholder
+    this.suggestions = [];
+  }
+
+  private getAlternativeApiSuggestions(): void {
+    // Implement your alternative API suggestions logic here
+    // Example placeholder:
+    // this.searchService.getAlternativeSuggestions(this.searchQuery)
+    //   .subscribe(suggestions => this.suggestions = suggestions);
+    
+    // For now, just a placeholder
+    this.suggestions = [];
   }
 
   selectSuggestion(suggestion: string): void {
@@ -75,7 +128,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     return this.cart.totalItems;
   }
 
-  // Method to get cart total price (if needed for display)
+  // Method to get cart total price
   get cartTotal(): number {
     return this.cart.totalPrice;
   }

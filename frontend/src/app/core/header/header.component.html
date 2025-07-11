@@ -5,20 +5,39 @@
       <img src="emagclone-logo.svg" alt="eMAGClone">
     </a>
 
-    <!-- Search Bar -->
+    <!-- Search Bar with API Toggle -->
     <form class="flex-grow-1 mx-3 position-relative" (submit)="onSearch()" role="search">
-      <input
-          type="search"
-          class="form-control"
-          placeholder="Search products…"
-          name="search"
-          [(ngModel)]="searchQuery"
-          (input)="onSearchInput()"
-          autocomplete="off"
-          aria-label="Search products"
-      />
+      <div class="search-container d-flex align-items-center">
+        <input
+            type="search"
+            class="form-control search-input"
+            placeholder="Search products…"
+            name="search"
+            [(ngModel)]="searchQuery"
+            (input)="onSearchInput()"
+            autocomplete="off"
+            aria-label="Search products"
+        />
+        
+        <!-- API Toggle Checkbox -->
+        <div class="form-check ms-2 api-toggle-container">
+          <input 
+            class="form-check-input api-toggle-checkbox" 
+            type="checkbox" 
+            id="apiToggle"
+            [(ngModel)]="useAlternativeApi"
+            name="apiToggle"
+            (change)="onApiToggleChange()"
+            aria-label="Toggle alternative search API">
+          <label class="form-check-label api-toggle-label" for="apiToggle">
+            <span class="api-label-text">{{ useAlternativeApi ? 'Lucene' : 'Default' }}</span>
+          </label>
+        </div>
+      </div>
+      
+      <!-- Search Suggestions -->
       <ul *ngIf="suggestions.length"
-            class="list-group position-absolute w-100 z-3"
+            class="list-group position-absolute w-100 z-3 search-suggestions"
             role="listbox" aria-label="Search suggestions">
           <li *ngFor="let s of suggestions; let i = index"
               class="list-group-item list-group-item-action"
