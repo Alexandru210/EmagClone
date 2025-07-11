@@ -176,14 +176,6 @@ export class SearchComponent implements OnInit, OnDestroy {
     this.cartService.addToCart(product);
   }
 
-  // toggleFavorite(product: Product, event: Event): void {
-  //   event.stopPropagation();
-  //   product.isFavorite = !product.isFavorite;
-  //   // Implement your favorites service logic here
-  //   console.log('Toggle favorite:', product);
-  //   // this.favoritesService.toggleFavorite(product);
-  // }
-
   getImageUrl(fileName: string): string {
     return this.imageService.getImageUrl(fileName);
   }

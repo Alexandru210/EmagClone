@@ -124,9 +124,7 @@ export class ProductComponent implements OnInit, OnDestroy {
       id: this.product.id,
       name: this.product.name,
       price: this.product.price,
-      imageFileName: this.product.imageFileNames && this.product.imageFileNames.length > 0 
-        ? this.getImageUrl(this.product.imageFileNames[0]) 
-        : '/assets/images/no-image.jpg', // fallback image
+      imageFileName: this.product.imageFileNames && this.product.imageFileNames.length > 0 ? this.product.imageFileNames[0] : '/assets/images/no-image.jpg',
     };
   }
 
