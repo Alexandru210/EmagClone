@@ -23,6 +23,10 @@ export class ProductService {
     return this.http.get<Product[]>(`${this.baseUrl}/products/category/${categoryId}`);
   }
 
+  getAllProducts(): Observable<PaginatedResult<Product>> {
+    return this.http.get<PaginatedResult<Product>>(`${this.baseUrl}/products`);
+  }
+
   searchProducts(searchTerm: string): Observable<PaginatedResult<Product>> {
     return this.http.get<PaginatedResult<Product>>(`${this.baseUrl}/products/search`, {
       params: { searchTerm }

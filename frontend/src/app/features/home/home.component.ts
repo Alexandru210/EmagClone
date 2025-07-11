@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { ProductService } from '../../core/services/product.service';
 import { Product } from '../../core/models/product.interface';
+import { Category } from '../../core/models/category.interface';
+import { CategoryService } from '../../core/services/category.service';
 
 @Component({
   selector: 'app-home',
@@ -13,6 +15,10 @@ import { Product } from '../../core/models/product.interface';
 })
 export class HomeComponent implements OnInit {
   featuredProducts: Product[] = [];
+  allProducts: Product[] = [];
+  categories: string[] = [];
+  categoryMap: Map<number, Category> = new Map();
+  
   carouselImages = [
     { url: 'carousel1.png', alt: 'Special Offers', title: 'Summer Sale', subtitle: 'Up to 50% off on selected items' },
     { url: 'carousel2.png', alt: 'New Arrivals', title: 'New Tech', subtitle: 'Latest gadgets and devices' },
@@ -20,11 +26,28 @@ export class HomeComponent implements OnInit {
   ];
   currentSlide = 0;
 
-  constructor(private productService: ProductService) { }
+  constructor(
+    private productService: ProductService,
+    private categoryService: CategoryService
+  ) { }
 
   ngOnInit() {
     this.loadFeaturedProducts();
+    this.loadAllProducts();
     this.startCarousel();
+  }
+
+  loadCategories() {
+    this.categoryService.getAllCategories().subscribe({
+      next: (categories) => {
+        categories.forEach(category => {
+          this.categoryMap.set(category.categoryId, category);
+        });
+      },
+      error: (error) => {
+        console.error('Error loading categories:', error);
+      }
+    });
   }
 
   loadFeaturedProducts() {
@@ -34,6 +57,17 @@ export class HomeComponent implements OnInit {
       },
       error: (error) => {
         console.error('Error loading featured products:', error);
+      }
+    });
+  }
+
+  loadAllProducts() {
+    this.productService.getAllProducts().subscribe({
+      next: (result) => {
+        this.allProducts = result.items;
+      },
+      error: (error) => {
+        console.error('Error loading all products:', error);
       }
     });
   }
