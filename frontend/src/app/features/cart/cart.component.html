@@ -1,1 +1,90 @@
-<p>cart works!</p>
+<!-- cart.component.html -->
+<div class="cart-container">
+  <div class="cart-header">
+    <h2>Shopping Cart</h2>
+    <span class="cart-count">({{ cart.totalItems }} items)</span>
+  </div>
+
+  <div class="cart-content" *ngIf="cart.items.length > 0; else emptyCart">
+    <div class="cart-items">
+      <div class="cart-item" *ngFor="let item of cart.items">
+        <div class="item-image">
+          <img [src]="item.product.imageFileName" [alt]="item.product.name" />
+        </div>
+        
+        <div class="item-details">
+          <h3 class="item-name">{{ item.product.name }}</h3>
+          <p class="item-price">${{ item.product.price.toFixed(2) }}</p>
+        </div>
+
+        <div class="item-quantity">
+          <label for="quantity-{{ item.product.id }}">Quantity:</label>
+          <div class="quantity-controls">
+            <button 
+              class="quantity-btn" 
+              (click)="decrementQuantity(item.product.id)"
+              [disabled]="item.quantity <= 1">
+              -
+            </button>
+            <input 
+              type="number" 
+              [id]="'quantity-' + item.product.id"
+              class="quantity-input"
+              [value]="item.quantity"
+              (change)="onQuantityChange(item.product.id, $event)"
+              min="1" />
+            <button 
+              class="quantity-btn" 
+              (click)="incrementQuantity(item.product.id)">
+              +
+            </button>
+          </div>
+        </div>
+
+        <div class="item-total">
+          <p class="item-subtotal">
+            ${{ (item.product.price * item.quantity).toFixed(2) }}
+          </p>
+          <button 
+            class="remove-btn" 
+            (click)="removeItem(item.product.id)"
+            title="Remove item">
+            <span class="remove-icon">×</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-summary">
+      <div class="summary-row">
+        <span class="summary-label">Subtotal:</span>
+        <span class="summary-value">${{ cart.totalPrice.toFixed(2) }}</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-label">Tax (8.25%):</span>
+        <span class="summary-value">${{ (cart.totalPrice * 0.0825).toFixed(2) }}</span>
+      </div>
+      <div class="summary-row total-row">
+        <span class="summary-label">Total:</span>
+        <span class="summary-value">${{ (cart.totalPrice * 1.0825).toFixed(2) }}</span>
+      </div>
+    </div>
+
+    <div class="cart-actions">
+      <button class="clear-btn" (click)="clearCart()">
+        Clear Cart
+      </button>
+      <button class="checkout-btn" (click)="proceedToCheckout()">
+        Proceed to Checkout
+      </button>
+    </div>
+  </div>
+
+  <ng-template #emptyCart>
+    <div class="empty-cart">
+      <div class="empty-cart-icon">🛒</div>
+      <h3>Your cart is empty</h3>
+      <p>Add some items to your cart to get started!</p>
+    </div>
+  </ng-template>
+</div>
