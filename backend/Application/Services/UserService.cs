@@ -32,8 +32,7 @@ namespace Application.Services
                 Email = userRegisterDto.Email,
                 PasswordHash = passwordHash,
                 FirstName = userRegisterDto.FirstName,
-                LastName = userRegisterDto.LastName,
-                PhoneNumber = userRegisterDto.PhoneNumber
+                LastName = userRegisterDto.LastName
             };
 
             _context.Users.Add(user);

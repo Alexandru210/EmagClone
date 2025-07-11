@@ -1,13 +1,14 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
-import { environment } from '../../../environments/environment';
 import { User } from '../models/user.interface';
+import { environment } from '../../../environments/environment.development';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
+  private baseUrl = `${environment.apiUrl}/api`;
   private currentUserSubject = new BehaviorSubject<User | null>(null);
   public currentUser$ = this.currentUserSubject.asObservable();
 
@@ -19,7 +20,7 @@ export class AuthService {
   }
 
   register(firstName: string, lastName: string, email: string, password: string): Observable<User> {
-    return this.http.post<User>(`${environment.apiUrl}/auth/register`, {
+    return this.http.post<User>(`${this.baseUrl}/users/register`, {
       firstName,
       lastName,
       email,
@@ -33,7 +34,7 @@ export class AuthService {
   }
 
   login(email: string, password: string): Observable<User> {
-    return this.http.post<User>(`${environment.apiUrl}/auth/login`, { email, password })
+    return this.http.post<User>(`${this.baseUrl}/users/login`, { email, password })
       .pipe(
         tap(user => {
           localStorage.setItem('currentUser', JSON.stringify(user));
