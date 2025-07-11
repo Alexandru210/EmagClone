@@ -21,14 +21,6 @@ public class CategoryConfiguration : IEntityTypeConfiguration<Category>
             .HasMaxLength(500)
             .HasColumnType("nvarchar(500)");
 
-        builder.Property(c => c.ImageUrl)
-            .HasMaxLength(2000)
-            .HasColumnType("nvarchar(2000)");
-
-        builder.Property(c => c.Level)
-            .IsRequired()
-            .HasDefaultValue(0);
-
         builder.Property(c => c.IsActive)
             .IsRequired()
             .HasDefaultValue(true);
