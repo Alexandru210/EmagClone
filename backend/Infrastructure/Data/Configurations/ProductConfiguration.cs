@@ -37,6 +37,18 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
         builder.Property(p => p.UpdatedAt)
             .HasDefaultValueSql("GETUTCDATE()");
 
+        builder.Property(p => p.Rating)
+            .IsRequired()
+            .HasDefaultValue(0.00);
+
+        builder.Property(p => p.ReviewCount)
+            .IsRequired()
+            .HasDefaultValue(0);
+
+        builder.Property(p => p.IsFeatured)
+            .IsRequired()
+            .HasDefaultValue(0);
+
         // Indexes
         builder.HasIndex(p => new { p.CategoryId, p.IsActive });
     }
