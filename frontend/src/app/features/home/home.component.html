@@ -44,7 +44,7 @@
         <div class="col">
           <div class="card h-100" (click)="goToProduct(product.id)">
             @if (product.imageFileName) {
-              <img [src]="product.imageFileName" [alt]="product.name" class="card-img-top"/>
+              <img [src]="getImageUrl(product.imageFileName)" [alt]="product.name" class="card-img-top"/>
             }
             <div class="card-body">
               <h5 class="card-title text-truncate-2">{{product.name}}</h5>

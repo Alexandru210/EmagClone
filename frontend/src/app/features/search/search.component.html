@@ -74,7 +74,7 @@
             <div class="product-info">
               <h5 class="product-name">{{ product.name }}</h5>
               <div class="product-price">
-                <span class="current-price">{{ product.price | number:'1.2-2' }} Lei</span>
+                <span class="current-price">${{ product.price | number:'1.2-2' }}</span>
               </div>
               <div class="product-actions">
                 <button class="btn btn-primary btn-sm add-to-cart-btn" 

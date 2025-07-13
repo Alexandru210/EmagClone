@@ -73,7 +73,7 @@
       <a class="nav-icon-link position-relative cart-link" 
          (click)="goToCart()" 
          aria-label="Shopping cart"
-         [title]="'Shopping cart - ' + cartCount + ' items - ' + (cartTotal | number:'1.2-2') + ' Lei'">
+         [title]="'Shopping cart - ' + cartCount + ' items - $' + (cartTotal | number:'1.2-2')">
         <i class="fa-solid fa-cart-shopping"></i>
         
         <!-- Cart badge with animation -->
@@ -87,7 +87,7 @@
         <div class="cart-tooltip" *ngIf="hasCartItems">
           <div class="cart-tooltip-content">
             <span class="cart-items-count">{{ cartCount }} item{{ cartCount !== 1 ? 's' : '' }}</span>
-            <span class="cart-total-price">{{ cartTotal | number:'1.2-2' }} Lei</span>
+            <span class="cart-total-price">${{ cartTotal | number:'1.2-2' }}</span>
           </div>
         </div>
       </a>
